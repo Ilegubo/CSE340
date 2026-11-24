@@ -18,6 +18,7 @@
         "*/src/views/organizations.ejs": "oS",
         "*/src/views/new-organization.ejs": "n-o",
         "*/src/models/organization.js": "org",
-        "*/server.js": "server"
+        "*/server.js": "server",
+        "*/src/views/edit-organization.ejs": "e-o"
     }
 }

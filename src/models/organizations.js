@@ -1,3 +1,4 @@
+import { log } from 'console';
 import db from './db.js';
 
 const getAllOrganizations = async() => {
@@ -47,4 +48,21 @@ const createOrganization = async (name, description, contactEmail, logoFilename)
     return result.rows[0].organization_id;
 };
 
-export {getAllOrganizations, getOrganizationDetails, createOrganization};
+const updateOrganization = async (organizationId, name, description, contact_email) => {
+    const query = `UPDATE organization
+    SET
+    name = $1,
+    description = $2,
+    contact_email = $3
+    WHERE organization_id = $4;`;
+
+    const queryParams = [name, description, contact_email, organizationId];
+
+    const result = await db.query(query, queryParams);
+
+    if (result.rowCount === 0) {
+        throw new Error('Organization not found');
+    }
+}
+
+export {getAllOrganizations, getOrganizationDetails, createOrganization, updateOrganization};

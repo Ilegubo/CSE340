@@ -1,4 +1,4 @@
-import {getAllOrganizations, getOrganizationDetails, createOrganization} from '../models/organizations.js';
+import {getAllOrganizations, getOrganizationDetails, createOrganization, updateOrganization} from '../models/organizations.js';
 import {getProjectsByOrganizationId} from '../models/projects.js';
 import {body, validationResult} from 'express-validator';
 
@@ -27,7 +27,12 @@ const organizationValidation = [
 
 const showOrganizationsPage = async(req, res) => {
     const organizations = await getAllOrganizations();
-    // console.log(organizations);
+    // for debugging
+    /*
+    if (NODE_ENV === 'development'){
+        console.log(organizations);
+    }
+    */
     
     const templateView  = 'organizations';
     const title = templateView.toUpperCase();
@@ -37,13 +42,16 @@ const showOrganizationsPage = async(req, res) => {
 const showOrganizationDetailsPage = async(req, res) => {
     const organizationId = parseInt(req.params.id);
     const organizationDetails = await getOrganizationDetails(organizationId);
+    organizationDetails.organization_id = organizationId;
     const projects = await getProjectsByOrganizationId(organizationId);
 
     //For debugging
+    /*
     if (NODE_ENV === 'development') {
         console.log(organizationDetails)
         projects.forEach(project => console.log(project));
     };
+    */
 
     const templateView = 'organization';
     const title = 'ORGANIZATION DETAILS';
@@ -81,4 +89,40 @@ const processNewOrganizationForm = async (req, res) => {
     res.redirect(`/organization/${organizationId}`);
 };
 
-export {showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation};
+const showEditOrganizationPage = async(req, res) => {
+    const templateView = 'edit-organization';
+    const title = "Edit Organization";
+    const organizationId = req.params.id;
+    const organizationDetails = await getOrganizationDetails(organizationId);
+    organizationDetails.organization_id = organizationId;
+
+    // for debugging
+    if (NODE_ENV === 'development') {
+        console.log(organizationDetails);
+    };
+
+    res.render(templateView, {title, organizationDetails});
+};
+
+const processEditOrganization = async(req, res) => {
+    const organizationId = req.params.id; 
+    const {name, description, contactEmail} = req.body;
+    const results = validationResult(req);
+    
+    if( !results.isEmpty()){
+        results.forEach((error) => {
+            req.flash('error', error.msg);
+        });
+
+        return res.redirect(`/edit-organization/${organizationId}`)
+    }
+    else {
+        const result = await updateOrganization(organizationId, name, description, contactEmail);
+
+        req.flash('success', 'Organization updated Successfully');
+
+        res.redirect(`/organization/${organizationId}`);
+    };
+}
+
+export {showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationPage, processEditOrganization};

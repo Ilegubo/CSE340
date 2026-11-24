@@ -1,5 +1,7 @@
 import {getUpcomingProjects, getProjectDetails} from '../models/projects.js';
 
+const NODE_ENV = process.env.NODE_ENV?.toLocaleLowerCase() || 'production';
+
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 const showUpcomingProjectsPage = async(req, res) => {
     const templateView  = 'projects';
@@ -17,7 +19,7 @@ const showProjectDetailsPage = async (req, res) => {
     const projectId = parseInt(req.params.id);
     const projectDetails = await getProjectDetails(projectId);
     //log projectDetails to console in development mode
-    if (process.env.NODE_ENV == 'development') {
+    if ( NODE_ENV === 'development' ) {
         console.log(projectDetails);};
 
     res.render(templateView, {title, projectDetails});

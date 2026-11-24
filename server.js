@@ -91,7 +91,7 @@ app.use ((err, req, res, next) => {
 
 
 app.listen(PORT, HOST, async () => {
-  process.stdout.write('\x1b[2J\x1b[3J\x1b[H');
+  // process.stdout.write('\x1b[2J\x1b[3J\x1b[H');
 
   try {
     await testConnection();
@@ -102,11 +102,11 @@ app.listen(PORT, HOST, async () => {
       .find(i => (i.family === 'IPv4' || i.family === 4) && !i.internal)?.address;
       
 
-    console.log('='.repeat(42));
+    console.log('='.repeat(50));
     // console.log(`Server is running at http://localhost:${PORT}`);
     console.log(`Server is running at http://${localIP}:${PORT}`);
     console.log(`Environment: ${NODE_ENV}`);
-    console.log('='.repeat(42));
+    console.log('='.repeat(50));
 
   } catch (error) {
     console.error('Error connecting to the database:', error);
