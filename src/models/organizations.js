@@ -54,7 +54,8 @@ const updateOrganization = async (organizationId, name, description, contact_ema
     name = $1,
     description = $2,
     contact_email = $3
-    WHERE organization_id = $4;`;
+    WHERE organization_id = $4
+    RETURNING name;`;
 
     const queryParams = [name, description, contact_email, organizationId];
 
@@ -63,6 +64,8 @@ const updateOrganization = async (organizationId, name, description, contact_ema
     if (result.rowCount === 0) {
         throw new Error('Organization not found');
     }
+
+    return result;
 }
 
 export {getAllOrganizations, getOrganizationDetails, createOrganization, updateOrganization};

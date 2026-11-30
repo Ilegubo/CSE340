@@ -37,7 +37,8 @@ const getProjectsByOrganizationId = async(organizationId) => {
 
 const getProjectDetails = async(projectId) => {
     const query = `
-    SELECT projects.project_id, projects.organization_id, projects.title, projects.description, projects.location, TO_CHAR(date, 'Dy DD Mon YYYY') AS date,
+    SELECT projects.project_id, projects.organization_id, projects.title, projects.description, projects.location,
+    TO_CHAR(date, 'Dy DD Mon YYYY') AS date, TO_CHAR(date, 'YYYY-MM-DD') AS edit_date,
     categories.name AS category_name, categories.category_id, organization.name AS organization_name
     FROM projects JOIN project_categories ON projects.project_id = project_categories.project_id
 	JOIN categories ON project_categories.category_id = categories.category_id
@@ -84,4 +85,26 @@ const createProject = async(title, description, location, date, organizationId) 
     return result.rows[0].project_id;
 }
 
-export {getAllProjects, getUpcomingProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId, createProject};
+const updateProject = async(projectId, organizationId, title, description, location,date) => {
+    const query = `UPDATE projects
+    SET
+    organization_id = $1,
+    title = $2,
+    description = $3,
+    location = $4,
+    date = $5
+    WHERE project_id = $6
+    RETURNING project_id;`;
+
+    const queryParams = [organizationId, title, description, location, date, projectId];
+
+    const result = await db.query(query, queryParams);
+
+    if (result.rowCount === 0) {
+        throw new Error('Project not found');
+    }
+
+    return result;
+};
+
+export {getAllProjects, getUpcomingProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId, createProject, updateProject};

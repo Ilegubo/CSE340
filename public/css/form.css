@@ -1,5 +1,6 @@
 
-.organization-form {
+.organization-form,
+.project-form {
     width: min(100%, 640px);
     padding: clamp(20px, 4vw, 32px);
     border: 1px solid var(--color-border);
@@ -7,11 +8,13 @@
     background: var(--color-surface);
 }
 
-.organization-form .form-group {
+.organization-form .form-group,
+.project-form .form-group {
     margin-bottom: 20px;
 }
 
-.organization-form label {
+.organization-form label,
+.project-form label {
     display: block;
     margin-bottom: 6px;
     color: var(--color-primary);
@@ -20,7 +23,10 @@
 }
 
 .organization-form input,
-.organization-form textarea {
+.organization-form textarea,
+.project-form input,
+.project-form textarea,
+.project-form select {
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
@@ -32,19 +38,26 @@
     font: inherit;
 }
 
-.organization-form textarea {
+.organization-form textarea,
+.project-form textarea {
     min-height: 140px;
     resize: vertical;
 }
 
 .organization-form input:focus-visible,
 .organization-form textarea:focus-visible,
-.organization-form button:focus-visible {
+.organization-form button:focus-visible,
+.project-form input:focus-visible,
+.project-form textarea:focus-visible,
+.project-form select:focus-visible,
+.project-form button:focus-visible,
+.form-cancel-link:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
 }
 
-.organization-form button {
+.organization-form button,
+.project-form button {
     min-height: 44px;
     padding: 10px 18px;
     border: 1px solid var(--color-primary);
@@ -56,10 +69,16 @@
     cursor: pointer;
 }
 
-.organization-form button:hover {
+.organization-form button:hover,
+.project-form button:hover {
     background: #102f43;
 }
 
-.organization-form button:active {
+.organization-form button:active,
+.project-form button:active {
     background: #0c2636;
+}
+
+.form-cancel-link {
+    margin-left: 12px;
 }

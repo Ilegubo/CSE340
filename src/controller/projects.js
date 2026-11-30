@@ -1,4 +1,4 @@
-import {getUpcomingProjects, getProjectDetails, createProject} from '../models/projects.js';
+import {getUpcomingProjects, getProjectDetails, createProject, updateProject} from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import {body, validationResult} from 'express-validator';
 
@@ -80,10 +80,46 @@ const processNewProjectForm = async(req, res) => {
 
     const projectId = await createProject(title, description, location, date, organizationId);
 
-    req.flash('success', `created new project with ID ${projectId}`)
+    req.flash('success', `created new project with ID ${projectId}`);
 
-    res.redirect('/projects')
+    res.redirect('/projects');
     
 }
 
-export {showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation};
+const showEditProjectForm = async(req, res) => {
+    const templateView = 'edit-project';
+    const title = 'Edit Project';
+    const projectId = req.params.projectId;
+    const projectDetails = await getProjectDetails(projectId);
+    const organizations = await getAllOrganizations();
+
+    if (projectDetails.length === 0) {
+        return res.status(404).render('errors/404', {
+            title: 'Project Not Found',
+            message: 'The requested project could not be found.'
+        });
+    }
+
+    res.render(templateView, {title, projectId, projectDetails, organizations});
+};
+
+const processEditProjectForm = async(req, res) => {
+    const projectId = req.params.projectId
+    const {title, description, location, date, organizationId} = req.body;
+    const result = validationResult(req);
+
+    if (!result.isEmpty()) {
+        result.array().forEach(error => {
+            req.flash('error', error.msg);
+        })
+
+        return res.redirect(`/edit-project/${projectId}`);
+    }
+
+    await updateProject(projectId, organizationId, title, description, location, date);
+
+    req.flash('success', 'Project updated successfully');
+    res.redirect(`/project/${projectId}`);
+}
+
+export {showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation, showEditProjectForm, processEditProjectForm};

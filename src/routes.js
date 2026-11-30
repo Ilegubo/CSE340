@@ -3,7 +3,7 @@ import express from 'express';
 import {showHomePage} from './controller/index.js';
 import {showOrganizationDetailsPage, showOrganizationsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationPage, processEditOrganization} from './controller/organizations.js';
 import { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm } from './controller/categories.js';
-import { showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, projectValidation, processNewProjectForm } from './controller/projects.js';
+import { showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, projectValidation, processNewProjectForm, showEditProjectForm, processEditProjectForm } from './controller/projects.js';
 import { showTestErrorPage } from './controller/errors.js';
 
 
@@ -26,5 +26,8 @@ router.get('/new-project', showNewProjectForm);
 router.post('/new-project', projectValidation, processNewProjectForm);
 router.get('/assign-categories/:projectId', showAssignCategoriesForm);
 router.post('/assign-categories/:projectId',processAssignCategoriesForm);
+router.get('/edit-project/:projectId', showEditProjectForm);
+router.post('/edit-project/:projectId', projectValidation, processEditProjectForm);
+
 
 export default router;
