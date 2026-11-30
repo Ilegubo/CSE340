@@ -1,4 +1,36 @@
-import {getUpcomingProjects, getProjectDetails} from '../models/projects.js';
+import {getUpcomingProjects, getProjectDetails, createProject} from '../models/projects.js';
+import { getAllOrganizations } from '../models/organizations.js';
+import {body, validationResult} from 'express-validator';
+
+const projectValidation = [
+    body('title')
+        .trim()
+        .notEmpty()
+        .withMessage('title required')
+        .isLength({min:3, max: 255})
+        .withMessage('title must be at least 3 characters long and not more than 255 characters.'),
+    body('description')
+        .trim()
+        .notEmpty()
+        .withMessage('dlocation required')
+        .isLength({min:10, max: 5000})
+        .withMessage('number of characters must be in within the range 10-5000'),
+    body('location')
+        .trim().notEmpty()
+        .withMessage('location required')
+        .isLength({min:3, max: 255})
+        .withMessage('number of character must be in range 3-255'),
+    body('date')
+        .trim()
+        .notEmpty()
+        .withMessage('date required')
+        .isDate()
+        .withMessage('enter a valid date'),
+    body('organizationId')
+        .trim()
+        .notEmpty()
+        .withMessage('organization ID required')
+];
 
 const NODE_ENV = process.env.NODE_ENV?.toLocaleLowerCase() || 'production';
 
@@ -22,7 +54,36 @@ const showProjectDetailsPage = async (req, res) => {
     if ( NODE_ENV === 'development' ) {
         console.log(projectDetails);};
 
-    res.render(templateView, {title, projectDetails});
+    res.render(templateView, {title, projectDetails, projectId});
 }
 
-export {showUpcomingProjectsPage, showProjectDetailsPage};
+const showNewProjectForm = async(req, res) => {
+    const templateView = 'new-project';
+    const title = 'Create new project';
+
+    const organizations = await getAllOrganizations();
+
+    res.render(templateView, {title, organizations});
+}
+
+const processNewProjectForm = async(req, res) => {
+    const {organizationId, title, description, location, date} = req.body;
+    const result = validationResult(req);
+
+    if (!result.isEmpty()) {
+        result.array().forEach(error => {
+            req.flash('error', error.msg);
+        })
+
+        return res.redirect(`/new-project`)
+    }
+
+    const projectId = await createProject(title, description, location, date, organizationId);
+
+    req.flash('success', `created new project with ID ${projectId}`)
+
+    res.redirect('/projects')
+    
+}
+
+export {showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation};

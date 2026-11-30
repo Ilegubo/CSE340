@@ -11,14 +11,16 @@
         "*/src/routes.js": "RTS",
         "*/src/models/db.js": "db",
         "*/src/views/category.ejs": "c",
-        "*/src/controller/categories.js": "catJS",
-        "*/src/controller/projects.js": "proJS",
-        "*/src/controller/organizations.js": "orgJs",
+        "*/src/controller/categories.js": "cat",
+        "*/src/controller/projects.js": "pro",
+        "*/src/controller/organizations.js": "org",
         "*/src/views/projects.ejs": "pS",
         "*/src/views/organizations.ejs": "oS",
         "*/src/views/new-organization.ejs": "n-o",
         "*/src/models/organization.js": "org",
         "*/server.js": "server",
-        "*/src/views/edit-organization.ejs": "e-o"
+        "*/src/views/edit-organization.ejs": "e-o",
+        "*/src/views/new-project.ejs": "n-p",
+        "*/src/views/partials/header.ejs": "hd"
     }
 }

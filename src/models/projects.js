@@ -58,10 +58,30 @@ const getProjectsByCategoryId = async(categoryId) => {
         ON projects.project_id = project_categories.project_id
         WHERE categories.category_id = $1;`;
 
-    const queryParam = [categoryId];
-    const result = await db.query(query, queryParam);
+    const queryParams = [categoryId];
+    const result = await db.query(query, queryParams);
 
     return result.rows;
 };
 
-export {getAllProjects, getUpcomingProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId};
+const createProject = async(title, description, location, date, organizationId) => {
+    const query = `INSERT INTO projects (organization_id, title, description, location, date)
+    VALUES ($1, $2, $3, $4, $5)
+    RETURNING project_id`;
+
+    const queryParams = [organizationId, title, description, location, date];
+
+    const result = await db.query(query, queryParams);
+
+    if (result.rows.length === 0) {
+        throw new Error('Failed to create project');
+    }
+
+    if (process.ENABLE_SQL_LOGGING === 'true') {
+        console.log(`created new project with ID: ${Result.rows[0].project_id}`);
+    }
+
+    return result.rows[0].project_id;
+}
+
+export {getAllProjects, getUpcomingProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId, createProject};
