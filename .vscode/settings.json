@@ -20,7 +20,10 @@
         "*/src/models/organization.js": "org",
         "*/server.js": "server",
         "*/src/views/edit-organization.ejs": "e-o",
-        "*/src/views/new-project.ejs": "n-p",
-        "*/src/views/partials/header.ejs": "hd"
+        "*/src/views/new-project.ejs": "np",
+        "*/src/views/partials/header.ejs": "hd",
+        "*/src/views/create-category.ejs": "cc",
+        "*/public/css/form.css": "fm",
+        "*/src/views/edit-category.ejs": "ec"
     }
 }

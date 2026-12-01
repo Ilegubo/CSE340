@@ -191,13 +191,12 @@ main > p {
     gap: 12px;
 }
 
-.category-list li {
+.category-card {
     --category-accent: var(--color-accent);
     --category-background: var(--color-accent-soft);
     --category-text: var(--color-primary);
-    min-height: 64px;
-    padding: 16px 18px;
-    display: flex;
+    padding: 8px 12px;
+    display: inline-flex;
     align-items: center;
     border: 1px solid var(--category-background);
     border-left: 4px solid var(--category-accent);
@@ -207,25 +206,31 @@ main > p {
     font-weight: 700;
 }
 
-.category-list li.category-card--environment {
+.category-list li.category-card {
+    min-height: 64px;
+    padding: 16px 18px;
+    display: flex;
+}
+
+.category-card--environment {
     --category-accent: #285c3e;
     --category-background: #edf5ef;
     --category-text: #214a33;
 }
 
-.category-list li.category-card--education {
+.category-card--education {
     --category-accent: #28577d;
     --category-background: #eef4fa;
     --category-text: #234b6b;
 }
 
-.category-list li.category-card--community {
+.category-card--community {
     --category-accent: #80500f;
     --category-background: #faf2e7;
     --category-text: #70450d;
 }
 
-.category-list li.category-card--health {
+.category-card--health {
     --category-accent: #704465;
     --category-background: #f5eef4;
     --category-text: #633b59;
@@ -237,6 +242,13 @@ main > p {
     align-items: center;
     color: inherit;
     text-decoration: none;
+}
+
+.category-card--environment a,
+.category-card--education a,
+.category-card--community a,
+.category-card--health a {
+    color: inherit;
 }
 
 .organization-list,

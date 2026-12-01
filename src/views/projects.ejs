@@ -13,9 +13,11 @@
                 <p><%= project.description %></p>
                 <span>(<%= project.location %>)</span>
                 <a class="details-link" href="/project/<%= project.project_id %>">More &rarr;</a>
+                <a class="details-link" href="/assign-categories/<%= project.project_id %>">Assign categories</a>
             </li>
         <% }) %>
     </ul>
+    <br>
     <p><a class="no-styling-link" href="/new-project">New project</a></p>
 </main>
 

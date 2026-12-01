@@ -1,6 +1,7 @@
 
 .organization-form,
-.project-form {
+.project-form,
+.category-form {
     width: min(100%, 640px);
     padding: clamp(20px, 4vw, 32px);
     border: 1px solid var(--color-border);
@@ -9,12 +10,14 @@
 }
 
 .organization-form .form-group,
-.project-form .form-group {
+.project-form .form-group,
+.category-form .form-group {
     margin-bottom: 20px;
 }
 
 .organization-form label,
-.project-form label {
+.project-form label,
+.category-form label {
     display: block;
     margin-bottom: 6px;
     color: var(--color-primary);
@@ -26,7 +29,9 @@
 .organization-form textarea,
 .project-form input,
 .project-form textarea,
-.project-form select {
+.project-form select,
+.category-form input,
+.category-form textarea {
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
@@ -39,7 +44,8 @@
 }
 
 .organization-form textarea,
-.project-form textarea {
+.project-form textarea,
+.category-form textarea {
     min-height: 140px;
     resize: vertical;
 }
@@ -51,13 +57,17 @@
 .project-form textarea:focus-visible,
 .project-form select:focus-visible,
 .project-form button:focus-visible,
+.category-form input:focus-visible,
+.category-form textarea:focus-visible,
+.category-form button:focus-visible,
 .form-cancel-link:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
 }
 
 .organization-form button,
-.project-form button {
+.project-form button,
+.category-form button {
     min-height: 44px;
     padding: 10px 18px;
     border: 1px solid var(--color-primary);
@@ -70,15 +80,84 @@
 }
 
 .organization-form button:hover,
-.project-form button:hover {
+.project-form button:hover,
+.category-form button:hover {
     background: #102f43;
 }
 
 .organization-form button:active,
-.project-form button:active {
+.project-form button:active,
+.category-form button:active {
     background: #0c2636;
 }
 
 .form-cancel-link {
     margin-left: 12px;
+}
+
+.assign-categories-form {
+    width: min(100%, 640px);
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.assign-categories-form fieldset {
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+}
+
+.assign-categories-form legend {
+    margin-bottom: 12px;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.category-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-block: 8px;
+}
+
+.category-option input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--color-accent);
+}
+
+.category-option input:focus-visible,
+.assign-categories-form button:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.assign-categories-form button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.assign-categories-form button:hover {
+    background: #102f43;
+}
+
+.assign-categories-form button:active {
+    background: #0c2636;
 }

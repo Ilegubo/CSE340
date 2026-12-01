@@ -1,5 +1,20 @@
-import { assignCategoryToProject, getAllCategories, getCategoriesByProjectId, updateCategoryAssignments } from "../models/categories.js";
+import { assignCategoryToProject, getAllCategories, getCategoriesByProjectId, updateCategoryAssignments, createNewCategory, updateCategory, getCategoryById } from "../models/categories.js";
 import { getAllProjects, getProjectsByCategoryId, getProjectDetails } from "../models/projects.js";
+import {body, validationResult} from 'express-validator';
+
+
+const categoryValidation = [
+    body('categoryName')
+        .trim()
+        .notEmpty()
+        .withMessage('category name cannot be empty')
+        .isLength({min:3, max:150})
+    // body('categoryDescription')
+    //     .trim()
+    //     .notEmpty()
+    //     .withMessage('Category description cannot be empty')
+    //     .isLength({min:50, max:500})
+]
 
 
 const showCategoriesPage = async (req, res) => {
@@ -22,7 +37,7 @@ const showCategoryDetailsPage = async (req, res) => {
         console.log(categoryDetails);
     }
 
-    res.render(templateView, {title, categoryDetails});
+    res.render(templateView, {title, categoryDetails, categoryId});
 };
 
 const showAssignCategoriesForm = async(req, res) => {
@@ -48,4 +63,50 @@ const processAssignCategoriesForm = async(req, res) => {
     return res.redirect(`/project/${projectId}`)
 }
 
-export {showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm};
+const showCreateNewCategoryForm = async(req, res) => {
+    const templateView = 'create-category';
+    const title = 'Create New Category';
+    res.render(templateView,{title});
+};
+
+const processCreateNewCategoryForm = async(req, res) => {
+    const {name} = req.body;
+    const result = validationResult(req);
+
+    if(result.notEmpty()){
+        req.flash()
+        return res.redirect('/create-category');
+    }
+
+    const results = await createNewCategory(name);
+
+    if(results.length > 0){
+
+        const categories = await getAllCategories();
+        let title = 'Categories';
+        res.render('categories',{title, categories})
+    }
+}
+
+const showUpdateCategoryForm = async(req, res) => {
+    const categoryId = req.params.id;
+    const templateView = 'edit-category';
+    const title = "Edit Category";
+    const category = await getCategoryById(categoryId);
+
+    res.render(templateView, {title, category, categoryId})
+}
+
+const processEditCategoryForm = async(req, res) => {
+    const {name} = req.body;
+    const categoryId = req.params.id;
+    const result = validationResult(req);
+    if (result.notEmpty()){
+        return res.redirect(`/edit-category/${categoryId}`);
+    }
+
+    const results = await updateCategory(name, categoryId);
+    res.redirect('/categories');
+}
+
+export {showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm, showCreateNewCategoryForm, processCreateNewCategoryForm, categoryValidation, showUpdateCategoryForm, processEditCategoryForm};

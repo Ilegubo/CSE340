@@ -2,18 +2,18 @@ import { query } from 'express-validator';
 import db from './db.js'
 
 const getAllCategories = async() => {
-    const query = `SELECT name, description, category_id FROM categories`;
+    const query = `SELECT name, category_id FROM categories`;
     const result = await db.query(query);
 
     return result.rows;
 };
 
 const getCategoryById = async(categoryId) => {
-    const query = `SELECT name from categories WHERE cagories.category = $1;`;
+    const query = `SELECT name from categories WHERE categories.category_id = $1;`;
     const queryParam = [categoryId];
 
     const result = await db.query(query, queryParam);
-    return result.row;
+    return result.rows;
 };
 
 const getCategoriesByProjectId = async(projectId) => {
@@ -51,4 +51,37 @@ const updateCategoryAssignments = async (projectId, categoryIds) => {
 
 }
 
-export {getAllCategories, getCategoryById, getCategoriesByProjectId, assignCategoryToProject, updateCategoryAssignments};
+const createNewCategory = async(categoryName) => {
+    const query = `INSERT INTO categories(name)
+        VALUES ($1, $2)
+        RETURNING category_id;`;
+    const queryParams = [categoryName];
+
+    let result;
+
+    try{
+        result = await db.query(query, queryParams);
+    }
+    catch(error) {
+        throw new Error('Could not create new category!');
+    }
+    
+    return result.rows;
+}
+
+const updateCategory = async(name, categoryId) => {
+    const query = `UPDATE categories
+        SET name = $1
+        WHERE category_id = $2
+        RETURNING category_id;`;
+    const queryParams = [name, categoryId];
+    try{
+        const result = await db.query(query, queryParams);
+        return result.rows;
+        }
+    catch(error){
+        throw new Error('Could not update category');
+    }
+};
+
+export {getAllCategories, getCategoryById, getCategoriesByProjectId, assignCategoryToProject, updateCategoryAssignments, createNewCategory, updateCategory};

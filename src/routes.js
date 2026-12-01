@@ -2,7 +2,7 @@ import express from 'express';
 
 import {showHomePage} from './controller/index.js';
 import {showOrganizationDetailsPage, showOrganizationsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationPage, processEditOrganization} from './controller/organizations.js';
-import { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm } from './controller/categories.js';
+import { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm, showCreateNewCategoryForm, processCreateNewCategoryForm, categoryValidation, showUpdateCategoryForm, processEditCategoryForm } from './controller/categories.js';
 import { showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, projectValidation, processNewProjectForm, showEditProjectForm, processEditProjectForm } from './controller/projects.js';
 import { showTestErrorPage } from './controller/errors.js';
 
@@ -28,6 +28,9 @@ router.get('/assign-categories/:projectId', showAssignCategoriesForm);
 router.post('/assign-categories/:projectId',processAssignCategoriesForm);
 router.get('/edit-project/:projectId', showEditProjectForm);
 router.post('/edit-project/:projectId', projectValidation, processEditProjectForm);
-
+router.get('/create-category', showCreateNewCategoryForm);
+router.post('/create-category', categoryValidation, processCreateNewCategoryForm);
+router.get('/edit-category/:id', showUpdateCategoryForm);
+router.post('/edit-category/:id', processEditCategoryForm);
 
 export default router;

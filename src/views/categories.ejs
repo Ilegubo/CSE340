@@ -7,10 +7,11 @@
         <p>Explore service opportunities by the kind of work that matters to you.</p>
         <ul class="category-list">
             <% categories.forEach(category=> { %>
-                <li class="category-card--<%= category.name.toLowerCase() %>">
+                <li class="category-card category-card--<%= category.name.toLowerCase() %>">
                     <a href="/category/<%= category.category_id %>"><%= category.name %></a>
                 </li>
                 <%})%>
         </ul>
+        <p><br><a class="no-styling-link" href="/create-category">Create Category</a></p>
     </main>
     <%- include('partials/footer') %>

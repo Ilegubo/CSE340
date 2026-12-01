@@ -1,26 +1,29 @@
 <%- include('partials/header') %>
-<main>
-    <h1><%= projectDetails.title %></h1>
+<main id="main-content" tabindex="-1">
+    <h1>Assign Categories</h1>
+    <p>Choose the categories to assign to this project.</p>
 
-    <h2>Assign Categories</h2>
- <form action="/assign-categories/<%= projectId %>" method="POST">
+    <form class="assign-categories-form" action="/assign-categories/<%= projectId %>" method="POST">
+        <fieldset>
+            <legend>Available categories</legend>
+            <% categories.forEach(category => { %>
+                <div class="category-option">
+                    <input
+                        type="checkbox"
+                        id="category-<%= category.category_id %>"
+                        name="categoryIds"
+                        value="<%= category.category_id %>"
+                        <%= assignedCategories.some(assigned => assigned.category === category.name) ? 'checked' : '' %>
+                    />
+                    <label for="category-<%= category.category_id %>"><%= category.name %></label>
+                </div>
+            <% }); %>
+        </fieldset>
 
-    <div class="form-group">
-      <% categories.forEach(category => { %>
-        <div>
-          <input
-            type="checkbox"
-            id="category-<%= category.category_id %>"
-            name="categoryIds"
-            value="<%= category.category_id %>"
-            <%= assignedCategories.some(ac => ac.category_id === category.category_id) ? 'checked' : '' %>
-          />
-          <label for="category-<%= category.category_id %>"><%= category.name %></label>
+        <div class="form-actions">
+            <button type="submit">Update Categories</button>
+            <a class="form-cancel-link" href="/project/<%= projectId %>">Cancel</a>
         </div>
-      <% }); %>
-    </div>
-
-    <button type="submit">Update Categories</button>
-
+    </form>
 </main>
 <%- include('partials/footer') %>
