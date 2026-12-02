@@ -53,7 +53,7 @@ const updateCategoryAssignments = async (projectId, categoryIds) => {
 
 const createNewCategory = async(categoryName) => {
     const query = `INSERT INTO categories(name)
-        VALUES ($1, $2)
+        VALUES ($1)
         RETURNING category_id;`;
     const queryParams = [categoryName];
 
