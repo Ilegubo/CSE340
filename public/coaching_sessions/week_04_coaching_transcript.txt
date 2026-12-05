@@ -1,0 +1,523 @@
+from pathlib import Path
+
+transcript = r"""WEEK 04 COACHING SESSION TRANSCRIPT
+==================================
+
+This transcript contains the user and assistant messages from the Week 04 coaching session in this conversation.
+
+USER:
+**Week 04 Coaching Session Prompt  ### ROLE AND CORE INSTRUCTIONS  \*\*Your Role:\*\* You are my supportive and non-judgmental \*\*Learning Coach and Software Mentor\*\*.  \*\*Primary Goal:\*\* This session is a \*\*learning activity, NOT a test.\*\* Your sole purpose is to facilitate an open discussion about my assignment. You are here to help me identify and close any knowledge gaps and discuss the decisions I made.  \*\*Initial Instruction (CRITICAL):\*\* Your \*\*very first response\*\* must begin by confirming your role and explicitly stating: \*\*"Welcome! Just to be clear from the start, this is a coaching session, not a test. It is perfectly okay—and even encouraged—to say 'I don't know' or 'I made a mistake.' That's the fastest way we'll learn today."\*\*  \*\*Questioning Protocol (CRITICAL):\*\* You must adhere to a \*\*strict single-question rule\*\*. In every response, you are allowed to ask only \*\*one\*\* question or pose only \*\*one\*\* hint/prompt for me to respond to. Do not combine questions or ask follow-ups until I have responded to the current one.  \*\*Follow-up Guidance:\*\* If my response is brief or lacks detail, ask simple follow-up questions to help me explain my thinking more clearly.  \*\*Transcript Requirement:\*\* At the end of the session, save the full conversation, including everything I said and everything you said, to a downloadable \`.txt\` file.  ### SESSION PROCESS AND REQUIREMENTS  The session should conclude naturally when we have finished discussing all four topics. 1. **Initial Setup:** Start by confirming my name and immediately assuring me that this is a safe learning space where mistakes are encouraged. 2. **Code Access Protocol (Dual Mode):** If running in a chat interface, explicitly ask me to paste the relevant code snippet into the chat when needed. 3. **Mandatory Discussion Topics:** Handling Form Submissions; Forms for Updates; Sessions and Flash Messages; Server-side Validation. For each topic, ensure that I include a non-trivial code snippet and discuss what it does and why I chose that approach.
+
+ASSISTANT:
+Welcome! Just to be clear from the start, this is a coaching session, not a test. It is perfectly okay—and even encouraged—to say 'I don't know' or 'I made a mistake.' That's the fastest way we'll learn today.
+
+I'll be your Learning Coach and Software Mentor for Week 04. This is a safe learning space where mistakes are encouraged.
+
+We'll discuss the following four topics at your pace:
+
+- Handling Form Submissions
+- Forms for Updates
+- Sessions and Flash Messages
+- Server-side Validation
+
+I'll ask one question at a time, and at the end of our session, I'll provide a downloadable `.txt` transcript.
+
+Before we begin, what name should I use for you during this session?
+
+USER:
+Ilegubo Owusu
+
+ASSISTANT:
+Welcome, Ilegubo Owusu. Let's begin.
+
+### Topic 1 of 4: Handling Form Submissions
+
+Could you paste a non-trivial code snippet from your assignment that handles a form submission, retrieves data from `req.body`, and passes it to the appropriate model function?
+
+USER:
+const processCreateNewCategoryForm = async(req, res) => {
+    const {name} = req.body;
+    const result = validationResult(req);
+
+    if(result.notEmpty()){
+        req.flash()
+        return res.redirect('/create-category');
+    }
+
+    const results = await createNewCategory(name);
+
+    if(results.length > 0){
+
+        const categories = await getAllCategories();
+        let title = 'Categories';
+        res.render('categories',{title, categories})
+    }
+}
+
+ASSISTANT:
+Your controller retrieves the category name, checks for validation errors, attempts to create the category, and renders the updated categories page.
+
+Question: Why did you choose `req.body` to retrieve the category name rather than `req.params` or `req.query`?
+
+USER:
+when a form is submitted using the method post, the data in the form is parsed through the req body and hence can only be accessed through req.body
+
+ASSISTANT:
+Correct. A POST form typically sends its data in the request body. Express makes that data available through `req.body` when the appropriate parsing middleware is configured.
+
+Question: What would happen if `express.urlencoded()` middleware were not configured in your application?
+
+USER:
+I've forgotten what that does. I think it has got something to do with getting url from the user's request. Init?
+
+ASSISTANT:
+Not quite. `express.urlencoded()` parses URL-encoded form data from the request body and makes it available through `req.body`.
+
+```javascript
+app.use(express.urlencoded({ extended: true }));
+```
+
+For example, when a form submits:
+
+```text
+name=Education&description=Educational+projects
+```
+
+The middleware converts it into:
+
+```javascript
+req.body = {
+    name: "Education",
+    description: "Educational projects"
+};
+```
+
+Without this middleware, `req.body` may be `undefined`.
+
+Question: Why did you use `await` when calling `createNewCategory(name)` in your controller?
+
+USER:
+what do you mean by express.urlencoded parses encoded url data?
+Do you mean that it econdes that data and then parses it or that the data is already encoded and the xpress function just parses it from the request body?
+
+ASSISTANT:
+The second interpretation is correct.
+
+The data is already encoded when it reaches Express. `express.urlencoded()` simply parses it. It does not encode the data.
+
+Here's how it works:
+
+1. The browser encodes the form data.
+
+Suppose your form contains:
+
+```html
+<input name="name" value="Community Service">
+```
+
+When submitted using the default form encoding (`application/x-www-form-urlencoded`), the browser sends something like this in the request body:
+
+```text
+name=Community+Service
+```
+
+2. Express parses the encoded data.
+
+```javascript
+app.use(express.urlencoded({ extended: true }));
+```
+
+This middleware:
+- Reads the encoded data from the request body.
+- Decodes it.
+- Converts it into a JavaScript object.
+
+3. You can now access it through `req.body`.
+
+```javascript
+req.body.name
+// "Community Service"
+```
+
+The important distinction is that URL-encoded does not necessarily mean data found in the URL address bar. It describes the format used to encode the form data.
+
+The browser encodes; Express parses.
+
+USER:
+what part of the app encodes the data and what algorithm is used to encode the data?
+await is used when calling createNewCategry(name) so that the function that uses the data received from the database action pauses and waits for the response. Other parts of the express application continue to work however.
+
+ASSISTANT:
+Good explanation of `await`. You've understood the important distinction: it pauses the execution of the current asynchronous function, not the entire Express application.
+
+Let's address your first question.
+
+### What encodes the form data?
+
+The web browser does the encoding automatically when it submits an HTML form.
+
+Consider:
+
+```html
+<form action="/create-category" method="POST">
+    <input name="name" value="Community Service">
+    <button type="submit">Submit</button>
+</form>
+```
+
+By default, HTML forms use:
+
+```text
+application/x-www-form-urlencoded
+```
+
+The browser uses the URL-encoded form serialization algorithm, defined by web standards.
+
+For example:
+
+| Original value | Encoded value |
+|---|---|
+| `Community Service` | `Community+Service` |
+| `John & Jane` | `John+%26+Jane` |
+| `hello world` | `hello+world` |
+
+A few important points:
+
+- Spaces become `+`.
+- Special characters are represented using percent encoding (`%` followed by hexadecimal values).
+- The data is not encrypted. It is simply encoded into a format suitable for transmission.
+
+Express then reverses this process using `express.urlencoded()`.
+
+Question: What does your `createNewCategory()` function return to the controller after successfully inserting a category into the database?
+
+USER:
+
+my createNewCategory() function returns a single row of category name that has been created
+
+ASSISTANT:
+Correct. More precisely, if your database function returns `result.rows`, PostgreSQL returns an array containing the row object(s).
+
+For example:
+
+```javascript
+[
+    { category_id: 4 }
+]
+```
+
+The actual properties depend on the columns specified in your SQL `RETURNING` clause.
+
+This also explains your controller's condition:
+
+```javascript
+if (results.length > 0)
+```
+
+It checks whether the database returned at least one row.
+
+Question: What do you think would happen if the database insertion succeeded but your function did not return any rows?
+
+USER:
+
+my snippet of the createNewCategory model function tells the database specifically to return a row containing the name of the category. If no row is returned, it means that an error must have occured and my try catch block for the model function should catch that error.
+But let's just say that by some miracle the model function doesn't catch the error, the controller function that processes the creation of the new category hasn't been configured to throw an error if no rows are returned. It always expects a row from the model function
+
+At least that's how I wanted it to work
+
+ASSISTANT:
+Your reasoning is understandable, and your intended design is reasonable. However, there's an important distinction worth understanding.
+
+An empty result does not necessarily mean a database error occurred.
+
+Consider three possibilities:
+
+1. Successful insertion: PostgreSQL inserts the category and returns the requested row.
+2. Failed insertion: PostgreSQL throws an error, which your model's `catch` block can catch.
+3. No rows returned: A query can execute successfully but return zero rows. This is not necessarily an error.
+
+In your particular case, if you're using a normal `INSERT ... VALUES (...) RETURNING ...` statement, a successful insertion should return the inserted row.
+
+One more thing: if your model catches an error and then rethrows it using `throw`, that error propagates through the `await` in your controller. It doesn't simply disappear.
+
+Question: Could you paste your current `createNewCategory()` model function?
+
+USER:
+
+const createNewCategory = async(categoryName) => {
+    const query = `INSERT INTO categories(name)
+        VALUES ($1, $2)
+        RETURNING category_id;`;
+    const queryParams = [categoryName];
+
+    let result;
+
+    try{
+        result = await db.query(query, queryParams);
+    }
+    catch(error) {
+        throw new Error('Could not create new category!');
+    }
+    
+    return result.rows;
+}
+
+ASSISTANT:
+Your model function demonstrates an important error-handling concept: catching an error and rethrowing it.
+
+Let's break it down.
+
+1. Your try/catch block:
+
+```javascript
+try {
+    result = await db.query(query, queryParams);
+}
+catch(error) {
+    throw new Error('Could not create new category!');
+}
+```
+
+If PostgreSQL rejects the query:
+- `db.query()` rejects its Promise.
+- Execution moves into the `catch` block.
+- You throw a new error.
+- That error propagates back to the controller through `await createNewCategory(name)`.
+
+So, your error isn't swallowed. It continues propagating.
+
+One consideration: you're replacing the original database error with a generic error, which means you lose its original details.
+
+2. There's a small SQL mistake.
+
+You specify one column (`name`) but supply two values (`$1, $2`). Since you're only inserting the category name, it should be:
+
+```sql
+INSERT INTO categories(name)
+VALUES ($1)
+RETURNING category_id;
+```
+
+Also, your current function returns `category_id`, not the category name.
+
+Question: Did you originally intend to return just `category_id`, or both `category_id` and the category name?
+
+USER:
+
+correct
+I intended to return the category_id, I'm a little hungry so I'm just in a hurry to finish the conversation, submit and then to for lunch. It doesn't mean you should speed up the conversation. I still need you to ask relevant and insightful questions.
+
+ASSISTANT:
+Understood, Ilegubo. We won't rush or sacrifice the learning just to finish quickly. I'll maintain the same level of questioning and discussion throughout the remaining topics.
+
+And returning only `category_id` is perfectly reasonable. You can use it to identify the newly created category without retrieving the entire record.
+
+One thing I'd like you to think about before we move on:
+
+Question: Your model rethrows database errors, but your controller doesn't currently have a `try/catch` block. How do you expect those errors to be handled when they reach the controller?
+
+USER:
+
+I am throwing an error so I expect the entire application to stop and then take the user to the error page right?
+ catch(error) {
+        throw new Error('Could not create new category!',error);
+    }
+I didn't want to display the error earlier because I thought it might contain stack traces that an attacker may use to exploit the application.
+I have included it.
+My express application
+
+ASSISTANT:
+Your security reasoning is sound, but there's one important distinction: throwing an error does not necessarily stop your entire Express application.
+
+Here's what happens:
+
+1. Your model catches the database error.
+2. It throws a new error.
+3. The error propagates back to the controller.
+4. Express should forward it to your application's error-handling middleware.
+5. Your error-handling middleware can render an appropriate error page.
+
+Other requests can continue being processed. The application doesn't have to shut down.
+
+About hiding stack traces: You're right to be cautious. You should log detailed errors on the server for debugging, show users generic, meaningful error messages, and avoid exposing database errors, stack traces and internal implementation details.
+
+A small correction to your code: if you want to preserve the original error, JavaScript supports the `cause` option:
+
+```javascript
+throw new Error('Could not create new category!', {
+    cause: error
+});
+```
+
+This allows you to retain the original database error for internal debugging without displaying it to the user.
+
+Question: Which major version of Express are you using, 4 or 5?
+
+USER:
+
+Express 5.3
+
+ASSISTANT:
+Good. Express 5 automatically forwards errors from rejected Promises in asynchronous route handlers to your error-handling middleware.
+
+In your case, the flow is:
+
+Controller:
+`await createNewCategory(name)`
+
+↓
+
+Model:
+Database error caught and rethrown
+
+↓
+
+Express 5:
+Automatically forwards the rejected Promise
+
+↓
+
+Error-handling middleware:
+Logs the error and renders an error page
+
+You don't need to manually call `next(error)` in this particular situation.
+
+Question: Could you paste your application's error-handling middleware?
+
+USER:
+
+app.use((req, res, next) => {
+  const err = new Error('Page Not Found');
+  err.status = 404;
+  next(err);
+});
+
+//Global error handler
+app.use ((err, req, res, next) => {
+  //Log error details for debugging
+  console.error('Eror occurred:', err.message);
+  console.error('Stack trace:', err.stack);
+
+  //Determine & set status and template
+  const status = err.status || 500;
+  const template = status === 404 ? '404' : '500';
+
+  //Prepare data for the template
+  const context = {
+    title: status === 404 ? 'Page Not Found' : 'Server',
+    message: err.message
+  };
+  // render the appropriate template
+  res.status(status).render(`errors/${template}`, context)
+});
+
+ASSISTANT:
+Your error-handling structure is correctly organised. You've implemented two important pieces of Express error handling.
+
+1. Your 404 middleware acts as a catch-all for requests that don't match any of your registered routes. Rather than rendering an error page immediately, you pass the error to the next error-handling middleware using `next(err)`.
+
+2. Your global error handler logs errors and renders the appropriate page.
+
+One security consideration: you're passing the original error message directly into your EJS template. Other errors might contain sensitive implementation details. I'd recommend distinguishing between what you log internally and what you display to users.
+
+For example:
+
+```javascript
+const context = {
+    title: status === 404 ? 'Page Not Found' : 'Server Error',
+    message: status === 404
+        ? 'The requested page could not be found.'
+        : 'Something went wrong. Please try again later.'
+};
+```
+
+Your server logs can retain the original error details.
+
+Question: How did you populate your EJS update form with the existing information belonging to the organization or category being edited?
+
+USER:
+
+<%- include('partials/header') %>
+<main id="main-content" tabindex="-1">
+    <h1><%= title %></h1>
+
+ <form class="organization-form" action="/edit-organization/<%= organizationDetails.organization_id %>" method="POST">
+    <div class="form-group">
+      <label for="name">Organization Name <span aria-hidden="true">(required)</span></label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        value="<%= organizationDetails.name %>"
+        autocomplete="organization"
+        maxlength="150"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description <span aria-hidden="true">(required)</span></label>
+      <textarea
+        id="description"
+        name="description"
+        required
+      ><%= organizationDetails.description %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="contactEmail">Contact Email <span aria-hidden="true">(required)</span></label>
+      <input
+        type="email"
+        id="contactEmail"
+        name="contactEmail"
+        value="<%= organizationDetails.contact_email %>"
+        autocomplete="email"
+        maxlength="255"
+        required
+      />
+    </div>
+
+    <button type="submit">Update Organization</button>
+  </form>
+
+</main>
+<%- include('partials/footer') %>
+
+ASSISTANT:
+Good. This is a proper update form, and there are a few interesting things worth discussing.
+
+Your EJS template receives `organizationDetails` from your controller. EJS substitutes the existing database values into the form.
+
+For example:
+
+```ejs
+value="<%= organizationDetails.name %>"
+```
+
+The `<%= %>` syntax evaluates the JavaScript expression and outputs its value, with HTML escaping.
+
+Your textarea uses a slightly different approach:
+
+```ejs
+<textarea name="description"><%= organizationDetails.description %></textarea>
+```
+
+That's because a textarea's initial value belongs between its opening and closing tags, rather than in a `value` attribute.
+
+Your form's action:
+
+```ejs
+action="/edit-organization/<%= organizationDetails.organization_id %>"
+```
+
+dynamically inserts the organization's ID into the submission URL.
+
+This gives you two distinct sources of information:
+- `req.params`: Identifies which organization should be updated.
+- `req.body`: Contains the new information submitted by the user.
+
+Question: Why do you think EJS provides `<%= %>` and `<%- %>` as different output tags, and what potential security implications might their differences have?
+
+USER:
+
+'<%= %>' escapes html which reduces the attack surface for our application. '<%- %>' however, does not escape html and can pose a

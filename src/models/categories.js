@@ -63,7 +63,7 @@ const createNewCategory = async(categoryName) => {
         result = await db.query(query, queryParams);
     }
     catch(error) {
-        throw new Error('Could not create new category!');
+        throw new Error('Could not create new category!',error);
     }
     
     return result.rows;
