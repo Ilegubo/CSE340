@@ -73,7 +73,7 @@ const processCreateNewCategoryForm = async(req, res) => {
     const {name} = req.body;
     const result = validationResult(req);
 
-    if(result.notEmpty()){
+    if(!result.isEmpty()){
         req.flash()
         return res.redirect('/create-category');
     }
@@ -102,6 +102,7 @@ const processEditCategoryForm = async(req, res) => {
     const categoryId = req.params.id;
     const result = validationResult(req);
     if (result.notEmpty()){
+        // req.flash('error','failed to update category')
         return res.redirect(`/edit-category/${categoryId}`);
     }
 
