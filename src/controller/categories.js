@@ -4,7 +4,7 @@ import {body, validationResult} from 'express-validator';
 
 
 const categoryValidation = [
-    body('categoryName')
+    body('name')
         .trim()
         .notEmpty()
         .withMessage('category name cannot be empty')
@@ -101,8 +101,10 @@ const processEditCategoryForm = async(req, res) => {
     const {name} = req.body;
     const categoryId = req.params.id;
     const result = validationResult(req);
-    if (result.notEmpty()){
-        // req.flash('error','failed to update category')
+    if (!result.isEmpty()){
+        result.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
         return res.redirect(`/edit-category/${categoryId}`);
     }
 
