@@ -84,4 +84,15 @@ const updateCategory = async(name, categoryId) => {
     }
 };
 
-export {getAllCategories, getCategoryById, getCategoriesByProjectId, assignCategoryToProject, updateCategoryAssignments, createNewCategory, updateCategory};
+const getNewCategoryDetails = async(categoryId) => {
+    const query = `SELECT name AS category_name, category_id
+        FROM categories
+        WHERE category_id = $1;`;
+    const queryParams = [categoryId];
+
+    const results = await db.query(query, queryParams);
+
+    return results.rows;
+}
+
+export {getAllCategories, getCategoryById, getCategoriesByProjectId, assignCategoryToProject, updateCategoryAssignments, createNewCategory, updateCategory, getNewCategoryDetails};

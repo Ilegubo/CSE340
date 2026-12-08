@@ -50,6 +50,15 @@ const getProjectDetails = async(projectId) => {
     return result.rows;
 };
 
+const getNewProjectDetails = async(projectId) => {
+    const query =  `SELECT category_id, name AS category_name
+        WHERE category_id = $1;`;
+    const queryParams = [projectId];
+    const results = await db.query(query, queryParams);
+
+    return results.rows;
+}
+
 const getProjectsByCategoryId = async(categoryId) => {
     const query =   `SELECT categories.name AS category_name, projects.title, projects.project_id
         FROM categories
@@ -107,4 +116,4 @@ const updateProject = async(projectId, organizationId, title, description, locat
     return result;
 };
 
-export {getAllProjects, getUpcomingProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId, createProject, updateProject};
+export {getAllProjects, getUpcomingProjects, getProjectsByOrganizationId, getProjectDetails, getProjectsByCategoryId, createProject, updateProject, getNewProjectDetails};

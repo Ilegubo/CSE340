@@ -24,6 +24,8 @@
         "*/src/views/partials/header.ejs": "hd",
         "*/src/views/create-category.ejs": "cc",
         "*/public/css/form.css": "fm",
-        "*/src/views/edit-category.ejs": "ec"
+        "*/src/views/edit-category.ejs": "ec",
+        "*/src/controller/user.js": "u",
+        "*/src/models/users.js": "u"
     }
 }

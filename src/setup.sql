@@ -122,3 +122,18 @@ VALUES
     (14, 2), -- Ho Central Mobile Reading Club -> Education
     (15, 1), -- Sunyani All-Hands Volunteer Fair -> Community Service
     (15, 4); -- Sunyani All-Hands Volunteer Fair -> Environment
+
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+    CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER NOT NULL REFERENCES roles(role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

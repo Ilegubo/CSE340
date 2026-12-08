@@ -5,6 +5,7 @@ import {showOrganizationDetailsPage, showOrganizationsPage, showNewOrganizationF
 import { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm, showCreateNewCategoryForm, processCreateNewCategoryForm, categoryValidation, showUpdateCategoryForm, processEditCategoryForm } from './controller/categories.js';
 import { showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, projectValidation, processNewProjectForm, showEditProjectForm, processEditProjectForm } from './controller/projects.js';
 import { showTestErrorPage } from './controller/errors.js';
+import { processUserRegistrationForm, registrationValidation, showUserRegistrationForm } from './controller/user.js';
 
 
 const router = express.Router();
@@ -32,5 +33,7 @@ router.get('/create-category', showCreateNewCategoryForm);
 router.post('/create-category', categoryValidation, processCreateNewCategoryForm);
 router.get('/edit-category/:id', showUpdateCategoryForm);
 router.post('/edit-category/:id', processEditCategoryForm);
+router.get('/register', showUserRegistrationForm);
+router.post('/register', registrationValidation,processUserRegistrationForm);
 
 export default router;

@@ -1,4 +1,4 @@
-import { assignCategoryToProject, getAllCategories, getCategoriesByProjectId, updateCategoryAssignments, createNewCategory, updateCategory, getCategoryById } from "../models/categories.js";
+import { assignCategoryToProject, getAllCategories, getCategoriesByProjectId, updateCategoryAssignments, createNewCategory, updateCategory, getCategoryById, getNewCategoryDetails } from "../models/categories.js";
 import { getAllProjects, getProjectsByCategoryId, getProjectDetails } from "../models/projects.js";
 import {body, validationResult} from 'express-validator';
 
@@ -30,7 +30,13 @@ const showCategoriesPage = async (req, res) => {
 const showCategoryDetailsPage = async (req, res) => {
     const templateView = 'category';
     const categoryId = parseInt(req.params.id);
-    const categoryDetails = await getProjectsByCategoryId(categoryId);
+    let categoryDetails;
+    if (categoryId > 4) {
+        categoryDetails = await getNewCategoryDetails(categoryId);
+    }
+    else {
+        categoryDetails = await getProjectsByCategoryId(categoryId);
+    }
     const title = `CATEGORY DETAILS`;
     
     if (process.env.NODE_ENV == 'development') {
@@ -84,7 +90,8 @@ const processCreateNewCategoryForm = async(req, res) => {
 
         const categories = await getAllCategories();
         let title = 'Categories';
-        res.render('categories',{title, categories})
+        let templateView = 'categories';
+        res.render(templateView,{title, categories});
     }
 }
 
