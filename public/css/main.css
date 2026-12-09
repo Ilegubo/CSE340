@@ -192,9 +192,9 @@ main > p {
 }
 
 .category-card {
-    --category-accent: var(--color-accent);
-    --category-background: var(--color-accent-soft);
-    --category-text: var(--color-primary);
+    --category-accent: #69518a;
+    --category-background: #f3eff8;
+    --category-text: #503e6b;
     padding: 8px 12px;
     display: inline-flex;
     align-items: center;
@@ -230,6 +230,18 @@ main > p {
     --category-text: #70450d;
 }
 
+.category-card--community-service {
+    --category-accent: #80500f;
+    --category-background: #faf2e7;
+    --category-text: #70450d;
+}
+
+.category-card--health-wellness {
+    --category-accent: #704465;
+    --category-background: #f5eef4;
+    --category-text: #633b59;
+}
+
 .category-card--health {
     --category-accent: #704465;
     --category-background: #f5eef4;
@@ -246,7 +258,9 @@ main > p {
 
 .category-card--environment a,
 .category-card--education a,
+.category-card--community-service a,
 .category-card--community a,
+.category-card--health-wellness a,
 .category-card--health a {
     color: inherit;
 }

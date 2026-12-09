@@ -1,7 +1,8 @@
 
 .organization-form,
 .project-form,
-.category-form {
+.category-form,
+.register-form {
     width: min(100%, 640px);
     padding: clamp(20px, 4vw, 32px);
     border: 1px solid var(--color-border);
@@ -11,13 +12,15 @@
 
 .organization-form .form-group,
 .project-form .form-group,
-.category-form .form-group {
+.category-form .form-group,
+.register-form .form-group {
     margin-bottom: 20px;
 }
 
 .organization-form label,
 .project-form label,
-.category-form label {
+.category-form label,
+.register-form label {
     display: block;
     margin-bottom: 6px;
     color: var(--color-primary);
@@ -31,7 +34,8 @@
 .project-form textarea,
 .project-form select,
 .category-form input,
-.category-form textarea {
+.category-form textarea,
+.register-form input {
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
@@ -60,6 +64,8 @@
 .category-form input:focus-visible,
 .category-form textarea:focus-visible,
 .category-form button:focus-visible,
+.register-form input:focus-visible,
+.register-form button:focus-visible,
 .form-cancel-link:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
@@ -67,7 +73,8 @@
 
 .organization-form button,
 .project-form button,
-.category-form button {
+.category-form button,
+.register-form button {
     min-height: 44px;
     padding: 10px 18px;
     border: 1px solid var(--color-primary);
@@ -81,13 +88,15 @@
 
 .organization-form button:hover,
 .project-form button:hover,
-.category-form button:hover {
+.category-form button:hover,
+.register-form button:hover {
     background: #102f43;
 }
 
 .organization-form button:active,
 .project-form button:active,
-.category-form button:active {
+.category-form button:active,
+.register-form button:active {
     background: #0c2636;
 }
 

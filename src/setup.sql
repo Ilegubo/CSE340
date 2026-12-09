@@ -36,24 +36,24 @@ INSERT INTO projects (organization_id, title, description, location, date)
 VALUES
     -- BrightFuture Builders, Organization 1
     (1, 'Akwatia Street Health Outreach', 'Hosting a free HIV and health screening drive for residents around Akwatia Line.', 'Akwatia Line, Kumasi', '2026-10-19'),
-    (1, 'Jamestown Shelter & Support', 'Helping vulnerable families secure basic housing materials and minor home repairs.', 'Jamestown, Accra', '2026-10-28'),
-    (1, 'Madina Family Resource Fair', 'Connecting local families with community healthcare services and social welfare officers.', 'Madina, Accra', '2026-11-03'),
+    (1, 'Jamestown Shelter & Support', 'Helping vulnerable families secure basic housing materials and minor home repairs.', 'Jamestown, Accra', '2026-11-28'),
+    (1, 'Madina Family Resource Fair', 'Connecting local families with community healthcare services and social welfare officers.', 'Madina, Accra', '2026-12-31'),
     (1, 'Chorkor After-School Prep', 'Running after-school tutoring and homework support for primary school students.', 'Chorkor, Accra', '2026-11-14'),
-    (1, 'Harrison Community Wellness Fair', 'Organizing a full day of free blood pressure checks, screenings, and wellness counseling.', 'Harrison', '2026-11-25'),
+    (1, 'Harrison Community Wellness Fair', 'Organizing a full day of free blood pressure checks, screenings, and wellness counseling.', 'Harrison', '2026-12-25'),
 
     -- Green Harvest Growers
     (2, 'Laboma Beach Cleanup', 'Gathering volunteers to clear plastic waste and restore the coastline.', 'Laboma Beach, Accra', '2026-10-15'),
     (2, 'Makola Market Food Drive', 'Collecting non-perishable food items from vendors to distribute to local care homes.', 'Makola, Accra', '2026-10-22'),
     (2, 'Ashaiman Backpack Drive', 'Assembling and handing out exercise books, bags, and stationery to school children.', 'Ashaiman', '2026-11-01'),
-    (2, 'Elders of Ga-Mashie Outreach', 'Visiting, chatting with, and running basic household errands for elderly residents.', 'Ga-Mashie, Accra', '2026-11-10'),
-    (2, 'Kasoa Home Improvement Day', 'Assisting low-income families with minor structural repairs and roof maintenance.', 'Kasoa', '2026-11-20'),
+    (2, 'Elders of Ga-Mashie Outreach', 'Visiting, chatting with, and running basic household errands for elderly residents.', 'Ga-Mashie, Accra', '2026-12-30'),
+    (2, 'Kasoa Home Improvement Day', 'Assisting low-income families with minor structural repairs and roof maintenance.', 'Kasoa', '2026-12-30'),
 
     -- Unity Serve Volunteers
     (3, 'Tamale Youth Mentorship Hub', 'Bringing together professionals to mentor and provide leadership support for high schoolers.', 'Tamale', '2026-10-18'),
     (3, 'Aburi Community Vegetable Garden', 'Planting and maintaining a shared organic farm patch to supply fresh produce to local families.', 'Aburi', '2026-10-27'),
     (3, 'Cape Coast Flood Preparedness Workshop', 'Teaching emergency response, drainage clearing, and safety skills to the community.', 'Cape Coast', '2026-11-05'),
     (3, 'Ho Central Mobile Reading Club', 'Hosting interactive storytelling and reading sessions to promote literacy among children.', 'Ho Central', '2026-11-15'),
-    (3, 'Sunyani All-Hands Volunteer Fair', 'Coordinating a city-wide volunteer day focused on gutter clearing and tree planting.', 'Sunyani', '2026-11-30');
+    (3, 'Sunyani All-Hands Volunteer Fair', 'Coordinating a city-wide volunteer day focused on gutter clearing and tree planting.', 'Sunyani', '2026-12-30');
 
     -- ========================================
 -- Categories Table
@@ -66,12 +66,12 @@ CREATE TABLE categories (
 -- ========================================
 -- Insert Sample Categories
 -- ========================================
-INSERT INTO categories (name, description)
+INSERT INTO categories (name)
 VALUES
-('Community Service', 'Projects that improve neighborhoods and support local communities.'),
-('Education', 'Projects that provide learning opportunities and resources.'),
-('Health & Wellness', 'Projects that promote health, safety, and well-being.'),
-('Environment', 'Projects focused on sustainability and environmental care.');
+('Community Service'),
+('Education'),
+('Health & Wellness'),
+('Environment');
 
 
 CREATE TABLE project_categories (

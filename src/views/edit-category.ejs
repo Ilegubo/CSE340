@@ -2,7 +2,7 @@
 <main id="main-content" tabindex="-1">
     <h1><%= title %></h1>
 
-    <form class="category-form" action="/edit-category/<%= category[0].category_id %>" method="POST">
+    <form class="category-form" action="/edit-category/<%= categoryId %>" method="POST">
         <div class="form-group">
             <label for="name">Category Name <span aria-hidden="true">(required)</span></label>
             <input
@@ -16,7 +16,7 @@
             />
         </div>
 
-        <div class="form-group">
+        <!-- <div class="form-group">
             <label for="description">Description <span aria-hidden="true">(required)</span></label>
             <textarea
                 id="description"
@@ -25,7 +25,7 @@
                 maxlength="500"
                 required
             ><%= category[0].description %></textarea>
-        </div>
+        </div> -->
 
         <button type="submit">Update Category</button>
         <a class="form-cancel-link" href="/category/<%= categoryId %>">Cancel</a>
