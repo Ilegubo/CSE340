@@ -80,18 +80,17 @@ const processCreateNewCategoryForm = async(req, res) => {
     const result = validationResult(req);
 
     if(!result.isEmpty()){
-        req.flash()
+        result.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
         return res.redirect('/create-category');
     }
 
     const results = await createNewCategory(name);
 
     if(results.length > 0){
-
-        const categories = await getAllCategories();
-        let title = 'Categories';
-        let templateView = 'categories';
-        res.render(templateView,{title, categories});
+        req.flash('success', 'Category created successfully');
+        return res.redirect('/categories');
     }
 }
 
@@ -115,8 +114,8 @@ const processEditCategoryForm = async(req, res) => {
         return res.redirect(`/edit-category/${categoryId}`);
     }
 
-    const results = await updateCategory(name, categoryId);
-    res.redirect('/categories');
+    await updateCategory(name, categoryId);
+    res.redirect(`/category/${categoryId}`);
 }
 
 export {showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, processAssignCategoriesForm, showCreateNewCategoryForm, processCreateNewCategoryForm, categoryValidation, showUpdateCategoryForm, processEditCategoryForm};

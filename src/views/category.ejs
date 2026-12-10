@@ -2,7 +2,7 @@
 
 <main id="main-content" tabindex="-1">
     <h1><%= title %></h1>
-    <p class="category-card category-card--<%= categoryDetails[0].category_name.toLowerCase() %>"><%= categoryDetails[0].category_name %></p>
+    <p class="category-card category-card--<%= categoryDetails[0].category_name.toLowerCase().replace(/[^a-z0-9]+/g, '-') %>"><%= categoryDetails[0].category_name %></p>
     <ul class="project-list">
         <!-- <a class="details-link" href="javascript:history.back()">&larr; Go back</a> -->
         <% if (categoryDetails.length > 2) { %>
@@ -17,8 +17,10 @@
             </li>
         <% }) %>
         <% } %>
-    </ul>    
-    <p><br><a class="no-styling-link" href="/edit-category/<%= categoryId %>">Edit Category</a></p>
+    </ul> 
+    <% if (user && user.role === 'admin') { %>
+        <p><br><a class="no-styling-link" href="/edit-category/<%= categoryId %>">Edit Category</a></p>
+    <% } %> 
 </main>
 
 <%- include('partials/footer') %>

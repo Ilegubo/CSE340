@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
-import {createUser} from '../models/users.js';
+import {createUser, authenticateUser} from '../models/users.js';
 import { body, validationResult } from 'express-validator';
+const NODE_ENV = process.env.NODE_ENV?.toLocaleLowerCase() || 'production';
 
 const registrationValidation = [
     body('name')
@@ -24,7 +25,7 @@ const registrationValidation = [
         .notEmpty()
         .withMessage('Password field cannot be empty')
         .isLength({ min: 5, max: 128 })
-        .withMessage('Password must be between 8 and 128 characters'),
+        .withMessage('Password must be between 8 and 128 characters')
 
     /*body('confirmPassword')
         .notEmpty()
@@ -44,6 +45,24 @@ const registrationValidation = [
         .toInt()
     */
 ];
+
+const loginValidation = [
+    body('email')
+        .trim()
+        .notEmpty()
+        .withMessage('Email field cannot be empty')
+        .isEmail()
+        .withMessage('Please provide a valid email address')
+        .isLength({ max: 100 })
+        .withMessage('Email cannot exceed 100 characters')
+        .normalizeEmail(),
+
+    body('password')
+        .notEmpty()
+        .withMessage('Password field cannot be empty')
+        .isLength({ min: 5, max: 128 })
+        .withMessage('Password must be between 8 and 128 characters')
+]
 
 const showUserRegistrationForm = (req, res) => {
     const templateView = 'register';
@@ -66,9 +85,76 @@ const processUserRegistrationForm = async (req, res) => {
     const passwordHash = await bcrypt.hash(password, saltRounds);
 
     const newUser = await createUser(name, email, passwordHash)
-    req.flash('success', `user with id ${newUser} successfully created`)
+    req.flash('success', `account successfully created`)
 
     res.redirect('/');
 };
 
-export {showUserRegistrationForm, processUserRegistrationForm, registrationValidation}
+const showLoginForm = async(req, res) => {
+    const templateView = 'login';
+    const title = 'LOGIN PAGE';
+    res.render(templateView, {title});
+}
+
+const processLoginForm = async(req, res) => {
+    const {email, password} = req.body;
+    const user = await authenticateUser(email, password);
+    if (!user){
+        req.flash('error','Invalid login credentials!');
+        res.redirect('/login');
+    }
+    else{
+        if(NODE_ENV === 'development'){
+            console.log(user);
+        };
+        req.session.user = user;
+        req.session.role = user.role;
+        req.flash('success','login success');
+        res.redirect('/dashboard');
+    }
+}
+
+const processLogout = (req, res) => {
+    req.flash('success', 'logout successful');
+    req.session.destroy();
+    res.redirect('/login');
+}
+
+const requireLogin = async(req, res, next) => {
+    if(!req.session.user){
+        req.flash('error','login required');
+        return res.redirect('/login');
+    }
+    next();
+}
+
+const showDashboard = (req, res) => {
+    const templateView = 'dashboard';
+    const title = 'DASHBOARD';
+    const email = req.session.user.email;
+    const name = req.session.user.name;
+
+    res.render(templateView, {title, email, name});
+}
+
+const requireRole = (role) => {
+    return (req, res, next) => {
+        if(!req.session.user){
+            req.flash('error', 'You need to login');
+            return res.redirect('/login')
+        };
+
+        if(!req.session.role){
+            req.flash('error', 'role required');
+            res.redirect('/');
+        };
+
+        if(!req.session.role === role){
+            req.flash('error', 'persmission required!');
+        };
+
+        next();
+    }    
+}
+
+export {showUserRegistrationForm, processUserRegistrationForm, registrationValidation, showLoginForm, loginValidation, processLoginForm, processLogout, requireLogin, showDashboard, requireRole}

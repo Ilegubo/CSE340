@@ -19,7 +19,10 @@
                 </li>
             <% }) %>
         </ul>
-        <p><a class="no-styling-link" href="/assign-categories/<%= projectId %>">Assign Categories</a></p>
-        <p><a class="no-styling-link" href="/edit-project/<%= projectId %>">Edit project</a></p>
+        <% if (user && user.role === 'admin') { %>
+            <p><a class="no-styling-link" href="/assign-categories/<%= projectId %>">Assign Categories</a>
+            </p>
+            <p><a class="no-styling-link" href="/edit-project/<%= projectId %>">Edit project</a></p>
+        <% } %>
     </main>
 <%- include('partials/footer') %>
