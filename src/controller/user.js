@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import {createUser, authenticateUser} from '../models/users.js';
+import {createUser, authenticateUser, getAllUsers} from '../models/users.js';
 import { body, validationResult } from 'express-validator';
 const NODE_ENV = process.env.NODE_ENV?.toLocaleLowerCase() || 'production';
 
@@ -131,10 +131,9 @@ const requireLogin = async(req, res, next) => {
 const showDashboard = (req, res) => {
     const templateView = 'dashboard';
     const title = 'DASHBOARD';
-    const email = req.session.user.email;
-    const name = req.session.user.name;
+    const user = req.session.user;
 
-    res.render(templateView, {title, email, name});
+    res.render(templateView, {title, user});
 }
 
 const requireRole = (role) => {
@@ -149,12 +148,23 @@ const requireRole = (role) => {
             res.redirect('/');
         };
 
-        if(!req.session.role === role){
-            req.flash('error', 'persmission required!');
+        if(req.session.role !== role){
+            req.flash('error', 'permission required!');
+            return res.redirect('/');
         };
 
-        next();
+        return next();
     }    
 }
 
-export {showUserRegistrationForm, processUserRegistrationForm, registrationValidation, showLoginForm, loginValidation, processLoginForm, processLogout, requireLogin, showDashboard, requireRole}
+const showUsersPage = async(req, res) => {
+
+    const templateView = 'users';
+    const title = 'REGISTERED USERS';
+    const users = await getAllUsers();
+
+    if(NODE_ENV === 'development') console.log(users);
+    res.render(templateView, {title, users});
+}
+
+export {showUserRegistrationForm, processUserRegistrationForm, registrationValidation, showLoginForm, loginValidation, processLoginForm, processLogout, requireLogin, showDashboard, requireRole, showUsersPage}

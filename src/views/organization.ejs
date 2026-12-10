@@ -8,7 +8,7 @@
                 <p><%= organizationDetails.description %></p>
             </div>
             <% if (user && user.role === 'admin') { %>
-                <a class="edit-organization-link" href="/edit-organization/<%= organizationDetails.organization_id %>">Edit</a>
+                <a class="edit-organization-link" href="/edit-organization/<%= organizationDetails.organization_id %>">Edit organization</a>
             <% } %>
         </div>
     </section>

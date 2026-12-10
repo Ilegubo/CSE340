@@ -1,10 +1,14 @@
 <%- include('partials/header') %>
 
-<main>
+<main id="main-content" tabindex="-1">
     <h1><%= title %></h1>
-    <p>Name: <%= name %></p>
-    <p>Username: <%= email %></p>
-
+    <section class="account-summary" aria-label="Account information">
+        <p><strong>Name</strong><span><%= user.name %></span></p>
+        <p><strong>Email</strong><span><%= user.email %></span></p>
+    </section>
+    <% if(user.role === 'admin') { %>
+        <p><a class="action-link" href="/users">Manage users</a></p>
+    <% } %>
 </main>
 
 <%- include('partials/footer') %>

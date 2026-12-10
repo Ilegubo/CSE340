@@ -37,6 +37,7 @@ body {
 
 a {
     color: var(--color-accent);
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
 }
 
@@ -119,6 +120,18 @@ a:focus-visible {
 .site-nav li a[aria-current="page"] {
     background: var(--color-accent-soft);
     color: var(--color-primary);
+}
+
+.site-nav li.site-nav-account a {
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+}
+
+.site-nav li.site-nav-account a:hover,
+.site-nav li.site-nav-account a[aria-current="page"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #ffffff;
 }
 
 main {
@@ -338,14 +351,138 @@ main > p {
     color: var(--color-muted);
 }
 
+.organization-details-intro > .edit-organization-link {
+    grid-column: 2;
+    justify-self: start;
+}
+
 .no-styling-link {
     text-decoration: none;
+    font-weight: 700;
+}
 
-    span {
-    font-weight: bold;
-    color: #3667a6;
-    margin-left: .3rem;
-    }
+.no-styling-link span {
+    margin-left: 0.3rem;
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.action-link,
+.details-link,
+.edit-organization-link,
+.form-cancel-link {
+    min-height: 40px;
+    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.action-link:hover,
+.details-link:hover,
+.edit-organization-link:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.form-cancel-link {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-primary);
+}
+
+.form-cancel-link:hover {
+    border-color: var(--color-primary);
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
+}
+
+.users-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table caption {
+    padding: 16px 18px;
+    color: var(--color-primary);
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.users-table th,
+.users-table td {
+    padding: 12px 18px;
+    border-top: 1px solid var(--color-border);
+}
+
+.users-table th {
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
+    font-size: 14px;
+}
+
+.users-table tbody tr:hover {
+    background: #f8faf9;
+}
+
+.user-role {
+    padding: 3px 9px;
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.empty-state {
+    padding: 18px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.account-summary {
+    width: min(100%, 640px);
+    margin-bottom: 24px;
+    padding: 8px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.account-summary p {
+    margin: 0;
+    padding-block: 12px;
+    display: grid;
+    grid-template-columns: minmax(90px, 140px) minmax(0, 1fr);
+    gap: 16px;
+}
+
+.account-summary p + p {
+    border-top: 1px solid var(--color-border);
+}
+
+.account-summary strong {
+    color: var(--color-primary);
 }
 .tag {
     font-weight: bold;
@@ -377,12 +514,6 @@ main > p {
 .site-footer p {
     margin: 0;
     font-size: 14px;
-}
-
-a.details-link  {
-    text-decoration: none;
-    font-weight: bold;
-    color: #3667a6;
 }
 
 .alert {
@@ -441,6 +572,10 @@ a.details-link  {
         gap: 2px;
     }
 
+    .site-nav li.site-nav-account {
+        margin-left: auto;
+    }
+
     .site-nav li a {
         min-height: 44px;
         padding-inline: 10px;
@@ -488,6 +623,11 @@ a.details-link  {
     .organization-details-intro img {
         width: 56px;
         height: 56px;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 10px 12px;
     }
 }
 

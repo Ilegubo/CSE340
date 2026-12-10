@@ -6,7 +6,7 @@ import { showCategoriesPage, showCategoryDetailsPage, showAssignCategoriesForm, 
 import { showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, projectValidation, processNewProjectForm, showEditProjectForm, processEditProjectForm } from './controller/projects.js';
 import { showTestErrorPage } from './controller/errors.js';
 import { processUserRegistrationForm, registrationValidation, requireRole, showUserRegistrationForm } from './controller/user.js';
-import { showLoginForm, loginValidation, processLoginForm, processLogout, requireLogin, showDashboard } from './controller/user.js';
+import { showLoginForm, loginValidation, processLoginForm, processLogout, requireLogin, showDashboard, showUsersPage } from './controller/user.js';
 
 
 const router = express.Router();
@@ -41,5 +41,6 @@ router.post('/login', loginValidation, processLoginForm);
 router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
 // router.get()
+router.get('/users', requireRole('admin'), showUsersPage);
 
 export default router;

@@ -2,7 +2,8 @@
 .organization-form,
 .project-form,
 .category-form,
-.register-form {
+.register-form,
+.login-form {
     width: min(100%, 640px);
     padding: clamp(20px, 4vw, 32px);
     border: 1px solid var(--color-border);
@@ -13,14 +14,16 @@
 .organization-form .form-group,
 .project-form .form-group,
 .category-form .form-group,
-.register-form .form-group {
+.register-form .form-group,
+.login-form .form-group {
     margin-bottom: 20px;
 }
 
 .organization-form label,
 .project-form label,
 .category-form label,
-.register-form label {
+.register-form label,
+.login-form label {
     display: block;
     margin-bottom: 6px;
     color: var(--color-primary);
@@ -35,7 +38,8 @@
 .project-form select,
 .category-form input,
 .category-form textarea,
-.register-form input {
+.register-form input,
+.login-form input {
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
@@ -66,6 +70,8 @@
 .category-form button:focus-visible,
 .register-form input:focus-visible,
 .register-form button:focus-visible,
+.login-form input:focus-visible,
+.login-form button:focus-visible,
 .form-cancel-link:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
@@ -74,7 +80,8 @@
 .organization-form button,
 .project-form button,
 .category-form button,
-.register-form button {
+.register-form button,
+.login-form button {
     min-height: 44px;
     padding: 10px 18px;
     border: 1px solid var(--color-primary);
@@ -89,14 +96,16 @@
 .organization-form button:hover,
 .project-form button:hover,
 .category-form button:hover,
-.register-form button:hover {
+.register-form button:hover,
+.login-form button:hover {
     background: #102f43;
 }
 
 .organization-form button:active,
 .project-form button:active,
 .category-form button:active,
-.register-form button:active {
+.register-form button:active,
+.login-form button:active {
     background: #0c2636;
 }
 
@@ -149,6 +158,10 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
+}
+
+.form-actions .form-cancel-link {
+    margin-left: 0;
 }
 
 .assign-categories-form button {

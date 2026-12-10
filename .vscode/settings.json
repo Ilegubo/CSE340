@@ -26,6 +26,9 @@
         "*/public/css/form.css": "fm",
         "*/src/views/edit-category.ejs": "ec",
         "*/src/controller/user.js": "u",
-        "*/src/models/users.js": "u"
+        "*/src/models/users.js": "u",
+        "*/src/views/users.ejs": "us",
+        "*/src/views/dashboard.ejs": "d",
+        "*/src/views/login.ejs": "l"
     }
 }
