@@ -23,6 +23,8 @@ const organizationValidation = [
         .withMessage('Contact email is required')
         .isEmail()
         .withMessage('Please provide a valid email address')
+        .isLength({ max: 255 })
+        .withMessage('Contact email cannot exceed 255 characters')
 ];
 
 const showOrganizationsPage = async(req, res) => {
@@ -110,7 +112,7 @@ const processEditOrganization = async(req, res) => {
     const results = validationResult(req);
     
     if( !results.isEmpty()){
-        results.forEach((error) => {
+        results.array().forEach((error) => {
             req.flash('error', error.msg);
         });
 

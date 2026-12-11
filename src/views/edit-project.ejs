@@ -10,6 +10,7 @@
                 id="title"
                 name="title"
                 value="<%= projectDetails[0].title %>"
+                minlength="3"
                 maxlength="255"
                 required
             />
@@ -20,6 +21,7 @@
             <textarea
                 id="description"
                 name="description"
+                minlength="10"
                 maxlength="5000"
                 required
             ><%= projectDetails[0].description %></textarea>
@@ -32,6 +34,7 @@
                 id="location"
                 name="location"
                 value="<%= projectDetails[0].location %>"
+                minlength="3"
                 maxlength="255"
                 required
             />

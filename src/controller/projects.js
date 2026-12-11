@@ -1,5 +1,5 @@
 import {getUpcomingProjects, getProjectDetails, createProject, updateProject} from '../models/projects.js';
-import { getAllOrganizations } from '../models/organizations.js';
+import { getAllOrganizations, getOrganizationDetails } from '../models/organizations.js';
 import {body, validationResult} from 'express-validator';
 
 const projectValidation = [
@@ -12,7 +12,7 @@ const projectValidation = [
     body('description')
         .trim()
         .notEmpty()
-        .withMessage('dlocation required')
+        .withMessage('description required')
         .isLength({min:10, max: 5000})
         .withMessage('number of characters must be in within the range 10-5000'),
     body('location')
@@ -30,6 +30,17 @@ const projectValidation = [
         .trim()
         .notEmpty()
         .withMessage('organization ID required')
+        .bail()
+        .isInt({ min: 1, max: 2147483647 })
+        .withMessage('Please select a valid organization')
+        .bail()
+        .custom(async organizationId => {
+            const organization = await getOrganizationDetails(Number(organizationId));
+            if (!organization) {
+                throw new Error('Please select a valid organization');
+            }
+            return true;
+        })
 ];
 
 const NODE_ENV = process.env.NODE_ENV?.toLocaleLowerCase() || 'production';

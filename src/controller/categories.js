@@ -8,7 +8,8 @@ const categoryValidation = [
         .trim()
         .notEmpty()
         .withMessage('category name cannot be empty')
-        .isLength({min:3, max:150})
+        .isLength({min:3, max:100})
+        .withMessage('Category name must be between 3 and 100 characters')
     /* body('categoryDescription')
         .trim()
         .notEmpty()
@@ -83,7 +84,7 @@ const processCreateNewCategoryForm = async(req, res) => {
         result.array().forEach((error) => {
             req.flash('error', error.msg);
         });
-        return res.redirect('/create-category');
+        return res.redirect('/new-category');
     }
 
     const results = await createNewCategory(name);

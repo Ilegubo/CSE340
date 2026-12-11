@@ -12,7 +12,13 @@
                     <h2><%= property.title %></h2>
                     <p><%= property.description %></p>
                     <p><span class="tag">Location:</span> <%= property.location %></p>
-                    <p><span class="tag">Category:</span><a class="no-styling-link" href="/category/<%= property.category_id %>"><%= property.category_name %><span>&rarr;</span></a></p>
+                    <p><span class="tag">Category:</span>
+                        <% if (property.category_id) { %>
+                            <a class="no-styling-link" href="/category/<%= property.category_id %>"><%= property.category_name %><span>&rarr;</span></a>
+                        <% } else { %>
+                            Uncategorized
+                        <% } %>
+                    </p>
                     <br>
                     <!-- <p><a class="details-link" href="javascript:history.back()">&larr; Go back</a></p> -->
 

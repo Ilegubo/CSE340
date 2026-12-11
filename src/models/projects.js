@@ -40,8 +40,8 @@ const getProjectDetails = async(projectId) => {
     SELECT projects.project_id, projects.organization_id, projects.title, projects.description, projects.location,
     TO_CHAR(date, 'Dy DD Mon YYYY') AS date, TO_CHAR(date, 'YYYY-MM-DD') AS edit_date,
     categories.name AS category_name, categories.category_id, organization.name AS organization_name
-    FROM projects JOIN project_categories ON projects.project_id = project_categories.project_id
-	JOIN categories ON project_categories.category_id = categories.category_id
+    FROM projects LEFT JOIN project_categories ON projects.project_id = project_categories.project_id
+	LEFT JOIN categories ON project_categories.category_id = categories.category_id
 	JOIN organization ON projects.organization_id = organization.organization_id
     WHERE projects.project_id = $1`;
 

@@ -30,8 +30,10 @@ router.get('/assign-categories/:projectId', requireRole('admin'),  showAssignCat
 router.post('/assign-categories/:projectId', requireRole('admin'), processAssignCategoriesForm);
 router.get('/edit-project/:projectId', requireRole('admin'), showEditProjectForm);
 router.post('/edit-project/:projectId', requireRole('admin'), projectValidation, processEditProjectForm);
+router.get('/new-category', requireRole('admin'), showCreateNewCategoryForm);
+router.post('/new-category', requireRole('admin'), categoryValidation, processCreateNewCategoryForm);
 router.get('/create-category', requireRole('admin'), showCreateNewCategoryForm);
-router.post('/create-category', requireRole('admin'),  categoryValidation, processCreateNewCategoryForm);
+/* router.post('/create-category', requireRole('admin'), categoryValidation, processCreateNewCategoryForm); */
 router.get('/edit-category/:id', requireRole('admin'), showUpdateCategoryForm);
 router.post('/edit-category/:id', requireRole('admin'), categoryValidation,processEditCategoryForm);
 router.get('/register', showUserRegistrationForm);

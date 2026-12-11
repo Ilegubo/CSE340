@@ -2,7 +2,7 @@
 <main id="main-content" tabindex="-1">
     <h1><%= title %></h1>
 
-    <form class="category-form" action="/create-category" method="POST">
+    <form class="category-form" action="/new-category" method="POST">
         <div class="form-group">
             <label for="name">Category Name <span aria-hidden="true">(required)</span></label>
             <input
@@ -10,6 +10,7 @@
                 id="name"
                 name="name"
                 autocomplete="category"
+                minlength="3"
                 maxlength="100"
                 required
             />
