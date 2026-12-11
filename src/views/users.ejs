@@ -4,7 +4,7 @@
     <h1><%= title %></h1>
     <p>Accounts registered with the CSE 340 Service Network.</p>
 
-    <% if (users.rows.length > 0) { %>
+    <% if (users.length > 0) { %>
         <div class="users-table-wrapper">
             <table class="users-table">
                 <caption>Registered users</caption>
@@ -16,7 +16,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <% users.rows.forEach(user => { %>
+                    <% users.forEach(user => { %>
                         <tr>
                             <td><%= user.name %></td>
                             <td><a href="mailto:<%= user.email %>"><%= user.email %></a></td>

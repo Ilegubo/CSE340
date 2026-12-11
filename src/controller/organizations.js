@@ -97,10 +97,10 @@ const showEditOrganizationPage = async(req, res) => {
     organizationDetails.organization_id = organizationId;
 
     // for debugging
-    if (NODE_ENV === 'development') {
+    /* if (NODE_ENV === 'development') {
         console.log(organizationDetails);
     };
-
+ */
     res.render(templateView, {title, organizationDetails});
 };
 

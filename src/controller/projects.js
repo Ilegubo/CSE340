@@ -40,8 +40,8 @@ const showUpcomingProjectsPage = async(req, res) => {
     const title = 'UPCOMING SERVICE PROJECTS';
     const projects = await getUpcomingProjects(NUMBER_OF_UPCOMING_PROJECTS);
     //log projects to console in development mode
-    if (process.env.NODE_ENV == 'development') {
-        console.log(projects);};
+    /* if (process.env.NODE_ENV == 'development') {
+        console.log(projects);}; */
     res.render(templateView, {title, projects});
 }
 
@@ -51,8 +51,8 @@ const showProjectDetailsPage = async (req, res) => {
     const projectId = parseInt(req.params.id);
     const projectDetails = await getProjectDetails(projectId);
     //log projectDetails to console in development mode
-    if ( NODE_ENV === 'development' ) {
-        console.log(projectDetails);};
+    /* if ( NODE_ENV === 'development' ) {
+        console.log(projectDetails);}; */
 
     res.render(templateView, {title, projectDetails, projectId});
 }

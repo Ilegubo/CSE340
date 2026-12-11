@@ -9,11 +9,11 @@ const categoryValidation = [
         .notEmpty()
         .withMessage('category name cannot be empty')
         .isLength({min:3, max:150})
-    // body('categoryDescription')
-    //     .trim()
-    //     .notEmpty()
-    //     .withMessage('Category description cannot be empty')
-    //     .isLength({min:50, max:500})
+    /* body('categoryDescription')
+        .trim()
+        .notEmpty()
+        .withMessage('Category description cannot be empty')
+        .isLength({min:50, max:500}) */
 ]
 
 
@@ -21,9 +21,9 @@ const showCategoriesPage = async (req, res) => {
     const templateView = 'categories';
     const title =templateView.toUpperCase();
     const categories = await getAllCategories();
-    if (process.env.NODE_ENV == 'development') {
+    /* if (process.env.NODE_ENV == 'development') {
         console.log(categories);
-    };
+    }; */
     res.render(templateView, {title, categories});
 };
 

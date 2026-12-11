@@ -47,18 +47,18 @@ const authenticateUser = async(email, password) => {
     if(!isValid) return null;
 
     delete user.password_hash;
-    console.log(user);
+    // console.log(user);
 
     return user;
-}
+};
 
 const getAllUsers = async () => {
     const query = `SELECT users.name, users.email, roles.role_name AS role
         FROM users
-        JOIN roles ON roles.role_id = users.user_id;`;
+        JOIN roles ON users.role_id = roles.role_id;`;
     
     const results = await db.query(query);
 
-    return results;
+    return results.rows;
 }
 export {createUser, authenticateUser, getAllUsers};

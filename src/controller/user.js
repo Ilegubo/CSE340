@@ -104,9 +104,6 @@ const processLoginForm = async(req, res) => {
         res.redirect('/login');
     }
     else{
-        if(NODE_ENV === 'development'){
-            console.log(user);
-        };
         req.session.user = user;
         req.session.role = user.role;
         req.flash('success','login success');
