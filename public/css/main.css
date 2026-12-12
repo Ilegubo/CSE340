@@ -357,14 +357,44 @@ main > p {
 }
 
 .no-styling-link {
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--color-accent);
     font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.no-styling-link p {
+    margin: 0;
+    color: inherit;
+}
+
+.no-styling-link:hover {
+    color: var(--color-primary);
 }
 
 .no-styling-link span {
-    margin-left: 0.3rem;
-    color: var(--color-accent);
     font-weight: 700;
+}
+
+.page-actions,
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.page-actions {
+    margin: 24px 0 0;
+}
+
+.project-actions {
+    margin-top: 16px;
 }
 
 .action-link,
@@ -391,6 +421,18 @@ main > p {
     border-color: var(--color-primary);
     background: var(--color-primary);
     color: #ffffff;
+}
+
+.project-actions .assign-categories-link {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-primary);
+}
+
+.project-actions .assign-categories-link:hover {
+    border-color: var(--color-primary);
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
 }
 
 .form-cancel-link {
@@ -623,6 +665,12 @@ main > p {
     .organization-details-intro img {
         width: 56px;
         height: 56px;
+    }
+
+    .organization-details-intro > .edit-organization-link {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        width: 100%;
     }
 
     .users-table th,

@@ -19,7 +19,9 @@
         <% } %>
     </ul> 
     <% if (user && user.role === 'admin') { %>
-        <p><br><a class="action-link" href="/edit-category/<%= categoryId %>">Edit Category</a></p>
+        <div class="page-actions">
+            <a class="action-link" href="/edit-category/<%= categoryId %>">Edit Category</a>
+        </div>
     <% } %> 
 </main>
 

@@ -12,17 +12,20 @@
                 <h2><%= project.title %></h2>
                 <p><%= project.description %></p>
                 <span>(<%= project.location %>)</span>
-                <a class="details-link" href="/project/<%= project.project_id %>">More &rarr;</a>
-                <% if (user && user.role === 'admin') { %>
-                    <a class="details-link" href="/assign-categories/<%= project.project_id %>">Assign categories</a>
-                <% } %>
+                <div class="project-actions">
+                    <a class="details-link" href="/project/<%= project.project_id %>">More &rarr;</a>
+                    <% if (user && user.role === 'admin') { %>
+                        <a class="details-link assign-categories-link" href="/assign-categories/<%= project.project_id %>">Assign categories</a>
+                    <% } %>
+                </div>
             </li>
         <% }) %>
     </ul>
     <br>
             <% if (user && user.role === 'admin') { %>
-                <p><a class="action-link" href="/new-project">New project</a>
-                </p>
+                <div class="page-actions">
+                    <a class="action-link" href="/new-project">New project</a>
+                </div>
             <% } %>
 
 </main>

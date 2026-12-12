@@ -13,9 +13,9 @@
                 <%})%>
         </ul>
         <% if (user && user.role === 'admin') { %>
-            <p>
-                <br><a class="action-link" href="/new-category">Create Category</a>
-            </p>
+            <div class="page-actions">
+                <a class="action-link" href="/new-category">Create Category</a>
+            </div>
         <% } %>
     </main>
     <%- include('partials/footer') %>

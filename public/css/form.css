@@ -160,6 +160,14 @@
     gap: 12px;
 }
 
+.form-actions--center {
+    justify-content: center;
+}
+
+.form-actions--center > button {
+    min-width: 12rem;
+}
+
 .form-actions .form-cancel-link {
     margin-left: 0;
 }
@@ -182,4 +190,13 @@
 
 .assign-categories-form button:active {
     background: #0c2636;
+}
+
+@media (max-width: 480px) {
+    .form-actions--center > button,
+    .form-actions--center > .form-cancel-link {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 360px;
+    }
 }

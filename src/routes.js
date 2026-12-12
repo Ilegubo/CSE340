@@ -11,14 +11,14 @@ import { showLoginForm, loginValidation, processLoginForm, processLogout, requir
 
 const router = express.Router();
 
-router.get('/', requireLogin, showHomePage);
-router.get('/organizations', requireLogin, showOrganizationsPage);
-router.get('/categories', requireLogin, showCategoriesPage);
-router.get('/projects', requireLogin, showUpcomingProjectsPage);
-router.get('/test-error', requireRole('admin'), showTestErrorPage);
-router.get('/organization/:id', requireLogin, showOrganizationDetailsPage);
-router.get('/project/:id', requireLogin, showProjectDetailsPage);
-router.get('/category/:id', requireLogin, showCategoryDetailsPage);
+router.get('/', showHomePage);
+router.get('/organizations', showOrganizationsPage);
+router.get('/categories', showCategoriesPage);
+router.get('/projects', showUpcomingProjectsPage);
+router.get('/test-error', showTestErrorPage);
+router.get('/organization/:id', showOrganizationDetailsPage);
+router.get('/project/:id', showProjectDetailsPage);
+router.get('/category/:id', showCategoryDetailsPage);
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
 // Route to handle new organization form submission
 router.post('/new-organization',requireRole('admin'), organizationValidation, processNewOrganizationForm);

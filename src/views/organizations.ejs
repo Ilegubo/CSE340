@@ -17,9 +17,10 @@
         </li>
     <% }); %>
 </ul>
-<br>
 <% if (user && user.role === 'admin') { %>
-    <p><a class="action-link" href="/new-organization">Add New Organization</a></p>
+    <div class="page-actions">
+        <a class="action-link" href="/new-organization">Add New Organization</a>
+    </div>
 <% } %>
 </main>
 
