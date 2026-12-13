@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import {createUser, authenticateUser, getAllUsers} from '../models/users.js';
+import { getProjectsUserVolunteeredFor } from '../models/volunteers.js';
 import { body, validationResult } from 'express-validator';
 const NODE_ENV = process.env.NODE_ENV?.toLocaleLowerCase() || 'production';
 
@@ -125,12 +126,13 @@ const requireLogin = async(req, res, next) => {
     next();
 }
 
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     const templateView = 'dashboard';
     const title = 'DASHBOARD';
     const user = req.session.user;
+    const volunteerProjects = await getProjectsUserVolunteeredFor(user.user_id);
 
-    res.render(templateView, {title, user});
+    res.render(templateView, {title, user, volunteerProjects});
 }
 
 const requireRole = (role) => {

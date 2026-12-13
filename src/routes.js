@@ -7,6 +7,7 @@ import { showUpcomingProjectsPage, showProjectDetailsPage, showNewProjectForm, p
 import { showTestErrorPage } from './controller/errors.js';
 import { processUserRegistrationForm, registrationValidation, requireRole, showUserRegistrationForm } from './controller/user.js';
 import { showLoginForm, loginValidation, processLoginForm, processLogout, requireLogin, showDashboard, showUsersPage } from './controller/user.js';
+import { processAddVolunteer, processRemoveVolunteer } from './controller/volunteers.js';
 
 
 const router = express.Router();
@@ -44,5 +45,6 @@ router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
 // router.get()
 router.get('/users', requireRole('admin'), showUsersPage);
-
+router.post('/project/:id/volunteer', requireLogin, processAddVolunteer);
+router.post('/project/:id/unvolunteer', requireLogin, processRemoveVolunteer);
 export default router;

@@ -29,6 +29,9 @@
         "*/src/models/users.js": "u",
         "*/src/views/users.ejs": "us",
         "*/src/views/dashboard.ejs": "d",
-        "*/src/views/login.ejs": "l"
+        "*/src/views/login.ejs": "l",
+        "*/src/controller/volunteers.js": "v",
+        "*/src/setup.sql": "sql",
+        "*/src/models/volunteers.js": "v"
     }
 }

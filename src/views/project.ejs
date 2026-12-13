@@ -30,5 +30,17 @@
             </p>
             <p><a class="action-link" href="/edit-project/<%= projectId %>">Edit project</a></p>
         <% } %>
+        <% if (user) { %>
+            <% if (isVolunteer) { %>
+                <p>You are volunteering for this project.</p>
+                <form action="/project/<%= projectId %>/unvolunteer" method="post">
+                    <button class="action-link" type="submit">Remove yourself as a volunteer</button>
+                </form>
+            <% } else { %>
+                <form action="/project/<%= projectId %>/volunteer" method="post">
+                    <button class="action-link" type="submit">Volunteer for this project</button>
+                </form>
+            <% } %>
+        <% } %>
     </main>
 <%- include('partials/footer') %>

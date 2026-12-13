@@ -9,6 +9,24 @@
     <% if(user.role === 'admin') { %>
         <p><a class="action-link" href="/users">Manage users</a></p>
     <% } %>
+    <section aria-labelledby="volunteer-projects-heading">
+        <h2 id="volunteer-projects-heading">Projects you are volunteering for</h2>
+        <% if (volunteerProjects.length > 0) { %>
+            <ul class="project-list">
+                <% volunteerProjects.forEach(project => { %>
+                    <li>
+                        <h3><a href="/project/<%= project.project_id %>"><%= project.title %></a></h3>
+                        <p><%= project.organization_name %> | <%= project.date %></p>
+                        <form action="/project/<%= project.project_id %>/unvolunteer" method="post">
+                            <button class="action-link" type="submit">Remove yourself as a volunteer</button>
+                        </form>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>You have not signed up to volunteer for any projects.</p>
+        <% } %>
+    </section>
 </main>
 
 <%- include('partials/footer') %>
