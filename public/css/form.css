@@ -93,6 +93,11 @@
     cursor: pointer;
 }
 
+.register-form > button[type="submit"] {
+    display: flex;
+    margin-inline: auto;
+}
+
 .organization-form button:hover,
 .project-form button:hover,
 .category-form button:hover,

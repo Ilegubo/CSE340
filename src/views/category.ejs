@@ -2,7 +2,7 @@
 
 <main id="main-content" tabindex="-1">
     <h1><%= title %></h1>
-    <p class="category-card category-card--<%= categoryDetails[0].category_name.toLowerCase().replace(/[^a-z0-9]+/g, '-') %>"><%= categoryDetails[0].category_name %></p>
+    <p class="category-tag category-tag--<%= categoryDetails[0].category_name.toLowerCase().replace(/[^a-z0-9]+/g, '-') %>"><%= categoryDetails[0].category_name %></p>
     <ul class="project-list">
         <!-- <a class="details-link" href="javascript:history.back()">&larr; Go back</a> -->
         <% if (categoryDetails.length > 2) { %>
