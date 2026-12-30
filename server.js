@@ -109,7 +109,7 @@ app.listen(PORT, HOST, async () => {
       
 
     console.log('='.repeat(50));
-    // console.log(`Server is running at http://localhost:${PORT}`);
+    console.log(`Server is running at http://localhost:${PORT}`);
     console.log(`Server is running at http://${localIP}:${PORT}`);
     console.log(`Environment: ${NODE_ENV}`);
     console.log('='.repeat(50));

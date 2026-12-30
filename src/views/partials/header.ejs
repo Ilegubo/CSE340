@@ -9,9 +9,15 @@
         <link rel="stylesheet" href="/css/form.css">
     <% } %>
     <link rel="icon" href="./images/link.svg">
+    <meta property="og:title" content="<%= title %> | CSE 340 Service Network">
+    <meta property="og:description" content="">
+    <meta property="og:url" content="https://cse340-2dmp.onrender.com/">
+    <meta propert="og:locale" content="en_US">
+    <meta propert="og:type" content="website">
+    <meta propert="og:site_name" content="CSE service network site">
+    <meta propert="og:image" content="/images/cse340-service-network.png">
 </head>
 <body>
-    <!-- <a class="skip-link" href="#main-content">Skip to content</a> -->
     <header class="site-header">
         <% const navTitle = title.toUpperCase(); %>
         <% const isAssignCategoriesPage = navTitle.includes('ASSIGN CATEGORIES'); %>
