@@ -70,7 +70,17 @@ const showProjectDetailsPage = async (req, res) => {
     /* if ( NODE_ENV === 'development' ) {
         console.log(projectDetails);}; */
 
-    res.render(templateView, {title, projectDetails, projectId, isVolunteer});
+    const projectForMetadata = projectDetails[0];
+    res.render(templateView, {
+        title,
+        projectDetails,
+        projectId,
+        isVolunteer,
+        metaTitle: projectForMetadata?.title || title,
+        pageDescription: projectForMetadata?.description
+            ?.replace(/\s+/g, ' ')
+            .slice(0, 200) || 'Learn more about this volunteer service project.',
+    });
 }
 
 const showNewProjectForm = async(req, res) => {

@@ -8,9 +8,51 @@ import { showTestErrorPage } from './controller/errors.js';
 import { processUserRegistrationForm, registrationValidation, requireRole, showUserRegistrationForm } from './controller/user.js';
 import { showLoginForm, loginValidation, processLoginForm, processLogout, requireLogin, showDashboard, showUsersPage } from './controller/user.js';
 import { processAddVolunteer, processRemoveVolunteer } from './controller/volunteers.js';
+import { getAllOrganizations } from './models/organizations.js';
+import { getAllProjects } from './models/projects.js';
+import { getAllCategories } from './models/categories.js';
+import { SITE_URL } from './site-config.js';
 
 
 const router = express.Router();
+
+router.get('/sitemap.xml', async (req, res) => {
+    const [organizations, projects, categories] = await Promise.all([
+        getAllOrganizations(),
+        getAllProjects(),
+        getAllCategories(),
+    ]);
+    const paths = [
+        '/',
+        '/organizations',
+        '/projects',
+        '/categories',
+        ...organizations.map(({ organization_id }) =>
+            `/organization/${encodeURIComponent(organization_id)}`
+        ),
+        ...projects.map(({ project_id }) =>
+            `/project/${encodeURIComponent(project_id)}`
+        ),
+        ...categories.map(({ category_id }) =>
+            `/category/${encodeURIComponent(category_id)}`
+        ),
+    ];
+    const urls = paths.map((pathname) => `${SITE_URL}${pathname}`);
+    const escapeXml = (value) =>
+        value.replace(/[<>&'"]/g, (character) => ({
+            '<': '&lt;',
+            '>': '&gt;',
+            '&': '&amp;',
+            "'": '&apos;',
+            '"': '&quot;',
+        })[character]);
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n')}
+</urlset>`;
+
+    res.type('application/xml').send(sitemap);
+});
 
 router.get('/', showHomePage);
 router.get('/organizations', showOrganizationsPage);

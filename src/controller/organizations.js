@@ -58,7 +58,13 @@ const showOrganizationDetailsPage = async(req, res) => {
     const templateView = 'organization';
     const title = 'ORGANIZATION DETAILS';
 
-    res.render(templateView, {title, organizationDetails, projects});
+    res.render(templateView, {
+        title,
+        organizationDetails,
+        projects,
+        metaTitle: organizationDetails.name,
+        pageDescription: organizationDetails.description,
+    });
 }
 
 const showNewOrganizationForm = async (req, res) => {

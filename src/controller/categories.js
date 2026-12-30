@@ -44,7 +44,16 @@ const showCategoryDetailsPage = async (req, res) => {
         console.log(categoryDetails);
     }
 
-    res.render(templateView, {title, categoryDetails, categoryId});
+    const categoryName = categoryDetails[0]?.category_name;
+    res.render(templateView, {
+        title,
+        categoryDetails,
+        categoryId,
+        metaTitle: categoryName || title,
+        pageDescription: categoryName
+            ? `Browse service projects in the ${categoryName} category.`
+            : 'Explore volunteer service projects by category.',
+    });
 };
 
 const showAssignCategoriesForm = async(req, res) => {

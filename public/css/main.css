@@ -58,6 +58,8 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-pill: 999px;
+  --radius: 8px;
+  --color-focus: #8e6319;
   --shadow-sm: 0 1px 3px rgba(26, 40, 83, 0.06);
   --shadow-md: 0 4px 12px rgba(26, 40, 83, 0.08);
   --shadow-lg: 0 10px 28px rgba(26, 40, 83, 0.1);
@@ -213,6 +215,44 @@ nav ul a.active {
   text-decoration: none;
 }
 
+.site-nav-toggle {
+  display: none;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-inverse);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-nav-toggle::before {
+  width: 1rem;
+  height: 0.75rem;
+  background: linear-gradient(
+    to bottom,
+    currentColor 0 2px,
+    transparent 2px 5px,
+    currentColor 5px 7px,
+    transparent 7px 10px,
+    currentColor 10px 12px
+  );
+  content: '';
+}
+
+.site-nav-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.site-nav-toggle:focus-visible {
+  outline: 3px solid #f3d28f;
+  outline-offset: 3px;
+}
+
 /* ==========================================================================
    Main Layout Container
    ========================================================================== */
@@ -249,6 +289,33 @@ main {
   max-width: 62ch;
   font-size: var(--font-size-lg);
   margin-bottom: var(--space-5);
+}
+
+.home-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 344px);
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.home-content > * {
+  min-width: 0;
+}
+
+.home-content img {
+  width: 100%;
+  height: auto;
+}
+
+.organization-details-intro {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.organization-details-intro > * {
+  min-width: 0;
 }
 
 /* ==========================================================================
@@ -774,7 +841,68 @@ footer a:hover {
 @media (max-width: 768px) {
   nav {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .site-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-header {
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-brand {
+    text-align: left;
+  }
+
+  .site-nav--enhanced .site-nav-toggle {
+    display: inline-flex;
+    grid-column: 2;
+  }
+
+  .site-nav > ul {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-nav > ul a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .site-nav--enhanced > .site-nav-menu {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: var(--space-4);
+    z-index: 3;
+    display: none;
+    width: min(85vw, 18rem);
+    max-height: min(70vh, 24rem);
+    overflow-y: auto;
+    padding: var(--space-2);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    background: var(--color-primary-dark);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .site-nav--enhanced > .site-nav-menu > li {
+    width: 100%;
+  }
+
+  .site-nav--enhanced.is-open > .site-nav-menu {
+    display: flex;
   }
 
   main {
@@ -789,5 +917,60 @@ footer a:hover {
   table {
     display: block;
     overflow-x: auto;
+  }
+
+  .home-content {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 34%);
+    gap: var(--space-4);
+  }
+
+  .organization-details-intro {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .organization-details-intro > a {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-nav {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .site-nav > ul a {
+    padding-inline: var(--space-2);
+  }
+
+  .home-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-content img {
+    width: min(100%, 240px);
+    margin-inline: auto;
+  }
+
+  .organization-details-intro {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .organization-details-intro > img {
+    margin-inline: auto;
+  }
+
+  .organization-details-intro > a {
+    grid-column: auto;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 8vw, 2rem);
+  }
+
+  .detail-container,
+  .content-box {
+    padding: var(--space-4);
   }
 }

@@ -6,6 +6,7 @@ import { testConnection } from './src/models/db.js';
 import router from './src/routes.js';
 import session from 'express-session';
 import flash from './src/middleware/flash.js';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from './src/site-config.js';
 
 
 //Define the application environment
@@ -20,6 +21,17 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 const SESSION_SECRET = process.env.SESSION_SECRET;
+const pageDescriptions = {
+  '/': SITE_DESCRIPTION,
+  '/organizations': 'Meet the organizations working with volunteers to support their communities.',
+  '/projects': 'Browse upcoming volunteer service projects and find an opportunity to help.',
+  '/categories': 'Explore volunteer service opportunities by category.',
+};
+const noIndexPaths = [
+  /^\/(?:dashboard|users|login|register|logout|test-error)(?:\/|$)/,
+  /^\/(?:new-organization|new-project|new-category|create-category)(?:\/|$)/,
+  /^\/(?:edit-organization|edit-project|edit-category|assign-categories)(?:\/|$)/,
+];
 
 /* Cofigure Express Middleware */
 // Serve dynamic ejs files from the public directory
@@ -58,6 +70,12 @@ app.use((req, res, next) => {
     res.locals.user = req.session.user || null;
 
     res.locals.NODE_ENV = NODE_ENV;
+    res.locals.siteName = SITE_NAME;
+    res.locals.siteUrl = SITE_URL;
+    res.locals.canonicalUrl = `${SITE_URL}${req.path}`;
+    res.locals.pageDescription = pageDescriptions[req.path] || SITE_DESCRIPTION;
+    res.locals.noIndex =
+      req.method !== 'GET' || noIndexPaths.some((pattern) => pattern.test(req.path));
     next();
 });
 
@@ -91,6 +109,7 @@ app.use ((err, req, res, next) => {
     title: status === 404 ? 'Page Not Found' : 'Server',
     message: err.message
   };
+  res.locals.noIndex = true;
   // render the appropriate template
   res.status(status).render(`errors/${template}`, context)
 });
