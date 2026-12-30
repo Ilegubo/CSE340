@@ -760,6 +760,10 @@ footer a {
   color: #f3d28f;
 }
 
+footer p {
+  color: white;
+}
+
 footer a:hover {
   color: var(--color-text-inverse);
 }
